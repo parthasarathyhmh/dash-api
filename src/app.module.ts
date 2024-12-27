@@ -1,0 +1,36 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import * as Joi from 'joi';
+import configuration from './app.config';
+import { AuthModule } from './auth/auth.module';
+
+import { ModulesModule } from './role-permission/modules/modules.module';
+import { RolesModule } from './role-permission/roles/roles.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      cache: true,
+      isGlobal: true,
+      load: [configuration],
+      validationSchema: Joi.compile({
+        MONGODB_HOST_URL: Joi.string().required(),
+        MONGODB_DATABASE_NAME: Joi.string().required(),
+        REDIS_URL: Joi.string().required(),
+        PORT: Joi.number().required(),
+        //FE_BASE_URL: Joi.string().required(),
+      }),
+    }),
+    //CacheModule.registerAsync(redisOptions),
+    MongooseModule.forRoot(
+      process.env.MONGODB_HOST_URL + process.env.MONGODB_DATABASE_NAME,
+    ),
+    AuthModule,
+
+    ModulesModule,
+
+    RolesModule,
+  ],
+})
+export class AppModule {}
