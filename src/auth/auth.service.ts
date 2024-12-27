@@ -226,8 +226,8 @@ export class AuthService {
     if (!adminUser) throw new UnauthorizedException();
 
     const tokenHash = createHash('sha256').update(token).digest('hex');
-    const isLastToken = tokenHash === adminUser.password_reset_hash;
-    if (!adminUser.password_reset_sent || !isLastToken) {
+    const isLastToken = tokenHash === adminUser.passwordResetHash;
+    if (!adminUser.passwordResetSent || !isLastToken) {
       // we stop the reset
       throw new UnauthorizedException();
     }
@@ -239,8 +239,8 @@ export class AuthService {
     }
 
     if (
-      adminUser.password_updatedAt &&
-      Date.now() - adminUser.password_updatedAt < 36e5
+      adminUser.passwordUpdatedAt &&
+      Date.now() - adminUser.passwordUpdatedAt < 36e5
     )
       throw new BadRequestException({
         message:

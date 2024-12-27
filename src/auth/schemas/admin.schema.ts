@@ -19,13 +19,13 @@ export class Admin {
   role?: Role;
 
   @Prop({ required: false })
-  password_updatedAt: number; // timestamp in milliseconds
+  passwordUpdatedAt: number; // timestamp in milliseconds
 
   @Prop({ required: false })
-  password_reset_sent?: boolean;
+  passwordResetSent?: boolean;
 
   @Prop({ required: false })
-  password_reset_hash?: string;
+  passwordResetHash?: string;
 }
 
 export const AdminSchema = SchemaFactory.createForClass(Admin);
