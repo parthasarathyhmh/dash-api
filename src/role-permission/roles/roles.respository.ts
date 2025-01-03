@@ -5,7 +5,7 @@ import { GenericRepository } from 'src/repository/GenericMongoRepository';
 import { Role, RolesDocument } from './schemas/roles.schema';
 
 @Injectable()
-export class roleRepository extends GenericRepository<RolesDocument> {
+export class RoleRepository extends GenericRepository<RolesDocument> {
   constructor(
     @InjectModel(Role.name)
     protected readonly model: Model<RolesDocument>,

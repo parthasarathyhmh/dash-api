@@ -6,7 +6,7 @@ import { Admin, AdminSchema } from 'src/auth/schemas/admin.schema';
 import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
 import { Modules, ModulesSchema } from '../modules/schemas/modules.schema';
 import { RolesController } from './roles.controller';
-import { roleRepository } from './roles.respository';
+import { RoleRepository } from './roles.respository';
 import { RolesService } from './roles.service';
 import { Role, RoleSchema } from './schemas/roles.schema';
 
@@ -23,7 +23,7 @@ import { Role, RoleSchema } from './schemas/roles.schema';
     RolesService,
     AuthService,
     authRepository,
-    roleRepository,
+    RoleRepository,
     RecaptchaService,
   ],
   exports: [RolesService],

@@ -192,6 +192,7 @@ export class GenericRepository<T> implements IGenericRepository<T> {
   }
 
   async findAllPaginated(
+    page?: number,
     query?: FilterQuery<T>,
     options: QueryOptions = {
       skip: 0,
@@ -213,8 +214,6 @@ export class GenericRepository<T> implements IGenericRepository<T> {
         .find(query, projection, { ...options, sort: sortOptions })
         .exec(),
     ]);
-
-    const page = options.skip / options.limit ?? 0;
 
     return PaginatorSchema.build<T>(
       total,

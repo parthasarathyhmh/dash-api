@@ -26,6 +26,9 @@ export class Admin {
 
   @Prop({ required: false })
   passwordResetHash?: string;
+
+  @Prop({ default: true })
+  status: boolean;
 }
 
 export const AdminSchema = SchemaFactory.createForClass(Admin);

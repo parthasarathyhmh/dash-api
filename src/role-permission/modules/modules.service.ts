@@ -80,6 +80,7 @@ export class ModulesService {
         };
       }
       const getAllRecords = await this.genericrepository.findAllPaginated(
+        page,
         query,
         options,
         undefined,

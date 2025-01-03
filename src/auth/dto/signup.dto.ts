@@ -26,6 +26,14 @@ export class SignupDto {
   })
   @IsNotEmpty()
   role: string;
+
+  @ApiProperty({
+    description: 'status',
+    example: 'true',
+    type: Boolean,
+  })
+  @IsNotEmpty()
+  status: boolean;
 }
 
 export class SignupResponseDto {

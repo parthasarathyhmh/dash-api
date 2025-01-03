@@ -1,5 +1,5 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString, NotEquals } from '@nestjs/class-validator';
 import { Type } from '@nestjs/class-transformer';
+import { IsEnum, IsOptional, IsString } from '@nestjs/class-validator';
 export enum SchemaMap {
   BANNERS = 'Banner',
   BRANDS = 'Brands',
@@ -52,16 +52,15 @@ export default class Paginator {
   @IsString()
   @Type(() => String)
   filters?: string;
-  
+
   @IsOptional()
   @IsString()
   @Type(() => String)
   firstname?: string;
-  
-  @IsNotEmpty()
+
+  @IsOptional()
   @IsString()
   @IsEnum(SchemaMap)
   @Type(() => String)
   module?: string;
-
 }

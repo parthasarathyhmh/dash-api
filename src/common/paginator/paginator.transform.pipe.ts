@@ -21,17 +21,15 @@ export default class PaginatorTransformPipe implements PipeTransform {
       });
     }
     let skip = 0;
-    if (!page || page === 1) {
-      page = 0;
-    } else {
-      page--;
+    if (!page) {
+      page = 1;
     }
 
     if (!limit) {
       limit = 10;
     }
     if (page && limit) {
-      skip = page * limit;
+      skip = (page - 1) * limit;
     }
     return {
       page,
