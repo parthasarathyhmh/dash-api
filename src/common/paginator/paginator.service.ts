@@ -42,8 +42,8 @@ export class PaginationService {
     const paginationMeta = this.pageData(page, limit, total);
 
     return {
-      data,
-      ...paginationMeta,
+      items: data,
+      pages: paginationMeta,
     };
   }
 
