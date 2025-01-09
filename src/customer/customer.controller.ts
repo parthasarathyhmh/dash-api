@@ -1,7 +1,8 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
+import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
+import { Customer } from 'src/common/schemas/customer.schema';
 import { CustomerService } from './customer.service';
 
 @ApiTags('Customer')
@@ -14,7 +15,7 @@ export class CustomerController {
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,
-  ) {
+  ): Promise<Paginated<Customer>> {
     const { page, limit } = query;
     return this.customerService.findAll(page, limit, filter);
   }

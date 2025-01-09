@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { FilterDto } from 'src/common/dtos/pagination-dto';
+import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { Customer } from 'src/common/schemas/customer.schema';
 
@@ -12,7 +12,11 @@ export class CustomerService {
     private readonly paginationService: PaginationService,
   ) {}
 
-  async findAll(page = 1, limit = 15, filter: FilterDto) {
+  async findAll(
+    page = 1,
+    limit = 15,
+    filter: FilterDto,
+  ): Promise<Paginated<Customer>> {
     return this.paginationService.paginate(
       this.customerModel,
       page,

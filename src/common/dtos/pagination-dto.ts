@@ -14,11 +14,21 @@ export enum SortOrder {
 }
 
 export class PageDto {
+  @ApiProperty({
+    required: false,
+    description: 'Page number for pagination',
+    example: 1,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   page?: number;
 
+  @ApiProperty({
+    required: false,
+    description: 'Limit per page for pagination',
+    example: 15,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
@@ -26,22 +36,39 @@ export class PageDto {
 }
 
 export class FilterDto {
-  @ApiProperty()
+  @ApiProperty({
+    required: false,
+    description: 'Search query to filter results',
+    example: 'a',
+  })
   @IsOptional()
   @IsString()
   search?: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    required: false,
+    description: 'Filters applied to specific fields',
+    type: Object,
+    example: { isActive: 'true', dtCode: 'DT0002' },
+  })
   @IsOptional()
   @IsObject()
   filters?: Record<string, string>;
 
-  @ApiProperty()
+  @ApiProperty({
+    required: false,
+    description: 'Field to sort by',
+    example: 'createdAt',
+  })
   @IsOptional()
   @IsString()
   sortField?: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    required: false,
+    description: 'Sort order (ASC or DESC)',
+    example: 'ASC',
+  })
   @IsOptional()
   @IsEnum(SortOrder)
   sortOrder?: SortOrder;
@@ -62,4 +89,12 @@ export class Page {
 
   @ApiProperty()
   offset: number;
+}
+
+export class Paginated<T> {
+  @ApiProperty({ type: Object, isArray: true })
+  items: T[];
+
+  @ApiProperty()
+  pages: Page;
 }
