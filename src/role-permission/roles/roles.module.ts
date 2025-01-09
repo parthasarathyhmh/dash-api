@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { authRepository } from 'src/auth/auth.repository';
 import { AuthService } from 'src/auth/auth.service';
 import { Admin, AdminSchema } from 'src/auth/schemas/admin.schema';
+import { PaginationService } from 'src/common/paginator/paginator.service';
 import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
 import { Modules, ModulesSchema } from '../modules/schemas/modules.schema';
 import { RolesController } from './roles.controller';
@@ -25,6 +26,7 @@ import { Role, RoleSchema } from './schemas/roles.schema';
     authRepository,
     RoleRepository,
     RecaptchaService,
+    PaginationService,
   ],
   exports: [RolesService],
 })

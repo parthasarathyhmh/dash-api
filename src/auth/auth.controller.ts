@@ -1,9 +1,8 @@
 import { Body, Controller, Get, Post, Query, Req } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
-import Paginator from 'src/common/paginator/paginator';
-import PaginatorTransformPipe from 'src/common/paginator/paginator.transform.pipe';
-import { ValidationTransformPipe } from 'src/common/pipe/validation.transform.pipe';
+import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { AuthService } from './auth.service';
 import { LoginDto, LoginResponseDto } from './dto/login.dto';
 import { SignupDto, SignupResponseDto } from './dto/signup.dto';
@@ -68,19 +67,12 @@ export class AuthController {
   }
 
   @Get('admins')
-  findAll(
-    @Query(ValidationTransformPipe, PaginatorTransformPipe)
-    { page, limit, skip, sortOrder, sortField }: Paginator,
-    @Query('email') email?: string,
+  async findAll(
+    @Query() query: PageDto,
+    @Query(new FilterPipe()) filter: FilterDto,
   ) {
-    return this.authService.findAll(
-      page,
-      limit,
-      skip,
-      sortField,
-      sortOrder,
-      email,
-    );
+    const { page, limit } = query;
+    return this.authService.findAll(page, limit, filter);
   }
 
   // @Get('/getcurrentuserrolename/:id')

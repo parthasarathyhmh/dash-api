@@ -26,22 +26,4 @@ export class PaginatorSchema {
       pageSize,
     };
   }
-
-  static buildResult<T = any>(
-    totalRecords: number,
-    data: T,
-    page: number,
-    pageSize: number,
-    succeeded: boolean,
-  ): PaginatorSchemaInterface<T> {
-    const totalPages = Math.ceil(totalRecords / pageSize);
-    return <PaginatorSchemaInterface<T>>{
-      data,
-      totalRecords,
-      pageSize,
-      pageNumber: page,
-      totalPages,
-      succeeded: true,
-    };
-  }
 }

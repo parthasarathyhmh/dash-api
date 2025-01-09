@@ -6,9 +6,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import mongoose, { FilterQuery, Model } from 'mongoose';
+import mongoose, { Model } from 'mongoose';
 import { AuthService } from 'src/auth/auth.service';
 import { Admin, AdminDocument } from 'src/auth/schemas/admin.schema';
+import { FilterDto } from 'src/common/dtos/pagination-dto';
+import { PaginationService } from 'src/common/paginator/paginator.service';
 import { CONFIG } from 'src/utils/constants';
 import { Modules, ModulesDocument } from '../modules/schemas/modules.schema';
 import { RolesCreateDto } from './dto/create-role.dto';
@@ -27,6 +29,7 @@ export class RolesService {
     private readonly modulesModel: Model<ModulesDocument>,
     @InjectModel(Role.name)
     private readonly rolesModel: Model<RolesDocument>,
+    private readonly paginationService: PaginationService,
   ) {}
 
   async create(request: RolesCreateDto): Promise<any> {
@@ -88,54 +91,14 @@ export class RolesService {
     }
   }
 
-  async findAll(
-    page: number,
-    perPage: number,
-    skip: number,
-    sortField: string,
-    sortOrder: 'ascend' | 'descend',
-    roleName: string,
-  ): Promise<any> {
-    try {
-      const options = {
-        skip: skip,
-        limit: perPage,
-        lean: true,
-      };
-      let query: FilterQuery<Permission> = {};
-      if (roleName) {
-        query = {
-          roleName: new RegExp(roleName, 'i'), // Adjust field name based on your schema
-        };
-      }
-      const getAllRecords = await this.genericrepository.findAllPaginated(
-        page,
-        query,
-        options,
-        undefined,
-        sortField,
-        sortOrder,
-      );
-      return getAllRecords;
-    } catch (error) {
-      // Custom error handling logic
-      if (error instanceof HttpException) {
-        // Handle HttpException here or re-throw it
-        throw error;
-      } else {
-        // You can throw your custom error here if needed
-        throw new HttpException(
-          {
-            message: 'Internal server error!!!',
-            stack: error.stack,
-            name: error.name,
-            status: 'fail',
-            err: error.message,
-          },
-          HttpStatus.INTERNAL_SERVER_ERROR,
-        );
-      }
-    }
+  async findAll(page = 1, limit = 15, filter: FilterDto) {
+    return this.paginationService.paginate(
+      this.rolesModel,
+      page,
+      limit,
+      filter,
+      ['roleName'], // Specify fields to apply search logic
+    );
   }
 
   async update(id: string, request: UpdateRoleDto): Promise<any> {

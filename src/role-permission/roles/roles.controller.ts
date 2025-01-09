@@ -11,9 +11,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import Paginator from 'src/common/paginator/paginator';
-import PaginatorTransformPipe from 'src/common/paginator/paginator.transform.pipe';
-import { ValidationTransformPipe } from 'src/common/pipe/validation.transform.pipe';
+import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { RolesCreateDto } from './dto/create-role.dto';
 import { RolesService } from './roles.service';
 
@@ -32,19 +31,12 @@ export class RolesController {
   // @UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
   @Get()
-  findAll(
-    @Query(ValidationTransformPipe, PaginatorTransformPipe)
-    { page, limit, skip, sortOrder, sortField }: Paginator,
-    @Query('roleName') roleName: string,
+  async findAll(
+    @Query() query: PageDto,
+    @Query(new FilterPipe()) filter: FilterDto,
   ) {
-    return this.rolesService.findAll(
-      page,
-      limit,
-      skip,
-      sortField,
-      sortOrder,
-      roleName,
-    );
+    const { page, limit } = query;
+    return this.rolesService.findAll(page, limit, filter);
   }
 
   @Patch(':id')
