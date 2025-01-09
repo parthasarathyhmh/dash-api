@@ -1,5 +1,3 @@
-import { Type } from '@nestjs/class-transformer';
-import { IsEnum, IsOptional, IsString } from '@nestjs/class-validator';
 export enum SchemaMap {
   BANNERS = 'Banner',
   BRANDS = 'Brands',
@@ -25,42 +23,4 @@ export enum SchemaMap {
   TAXGROUPS = 'Taxgroups',
   PERMISSIONS = 'Permissions',
   ROLES = 'Roles',
-}
-export default class Paginator {
-  @IsOptional()
-  @Type(() => Number)
-  page?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  limit?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  skip?: number;
-
-  @IsOptional()
-  @IsString()
-  @Type(() => String)
-  sortField?: string;
-
-  @IsOptional()
-  @IsString()
-  sortOrder: 'ascend' | 'descend' = 'ascend';
-
-  @IsOptional()
-  @IsString()
-  @Type(() => String)
-  filters?: string;
-
-  @IsOptional()
-  @IsString()
-  @Type(() => String)
-  firstname?: string;
-
-  @IsOptional()
-  @IsString()
-  @IsEnum(SchemaMap)
-  @Type(() => String)
-  module?: string;
 }

@@ -127,7 +127,7 @@ export class GenericRepository<T> implements IGenericRepository<T> {
     };
 
     const modifiedQuery = { ...query } as Record<string, any>;
-    console.log(query);
+    console.log(module);
     if (module === 'Customer' || module == 'Product' || module == 'Order') {
       Object.entries(modifiedQuery).forEach(([key, value]) => {
         modifiedQuery[key] = Array.isArray(value) ? { $in: value } : value;

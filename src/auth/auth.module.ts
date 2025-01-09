@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
+import { PaginationService } from 'src/common/paginator/paginator.service';
 import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
 import { RolesModule } from 'src/role-permission/roles/roles.module';
 import {
@@ -24,7 +25,7 @@ import { Admin, AdminSchema } from './schemas/admin.schema';
     RolesModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, authRepository, RecaptchaService],
+  providers: [AuthService, authRepository, RecaptchaService, PaginationService],
   exports: [AuthService],
 })
 export class AuthModule {}

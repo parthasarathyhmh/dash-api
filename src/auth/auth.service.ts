@@ -1,7 +1,5 @@
 import {
   BadRequestException,
-  HttpException,
-  HttpStatus,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -10,7 +8,9 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import * as argon2 from 'argon2';
 import { randomBytes } from 'crypto';
-import { FilterQuery, Model } from 'mongoose';
+import { Model } from 'mongoose';
+import { FilterDto } from 'src/common/dtos/pagination-dto';
+import { PaginationService } from 'src/common/paginator/paginator.service';
 import {
   Role,
   RolesDocument,
@@ -19,7 +19,7 @@ import { RecaptchaService } from '../recaptcha/recaptcha.service';
 import { authRepository } from './auth.repository';
 import { LoginDto } from './dto/login.dto';
 import { SignupDto } from './dto/signup.dto';
-import { Admin, AdminDocument } from './schemas/admin.schema';
+import { Admin } from './schemas/admin.schema';
 
 const ARGON2_MEM = 1024; // Reduced memory cost to 1024 KiB (1 MiB)
 const SALT_LENGTH = 16;
@@ -40,6 +40,7 @@ export class AuthService {
     private readonly recaptchaService: RecaptchaService,
     @InjectModel(Role.name)
     private readonly rolesModel: Model<RolesDocument>,
+    private readonly paginationService: PaginationService,
   ) {
     this.passwordExpiry = this.configService.get<string>('PASSWORD_EXPIRY');
     this.passwordSecret = this.configService.get<string>('PASSWORD_SECRET');
@@ -142,60 +143,14 @@ export class AuthService {
     };
   }
 
-  async findAll(
-    page: number,
-    perPage: number,
-    skip: number,
-    sortField: string,
-    sortOrder: 'ascend' | 'descend',
-    email?: string,
-  ): Promise<any> {
-    try {
-      const options = {
-        skip,
-        limit: perPage,
-        lean: true,
-      };
-
-      // Build query
-      let query: FilterQuery<AdminDocument> = {};
-      if (email) {
-        query = {
-          email: new RegExp(email, 'i'),
-        };
-      }
-      const getAllRecords = await this.genericrepository.findAllPaginated(
-        page,
-        query,
-        options,
-        undefined,
-        sortField,
-        sortOrder,
-      );
-      // Remove the password field from each record
-      const sanitizedRecords = getAllRecords.data.map((record) => {
-        const { password, ...rest } = record; // Exclude password
-        return rest;
-      });
-
-      // Return sanitized records with metadata
-      return {
-        ...getAllRecords,
-        data: sanitizedRecords,
-      };
-    } catch (error) {
-      // Error handling
-      throw new HttpException(
-        {
-          message: 'Internal server error!',
-          stack: error.stack,
-          name: error.name,
-          status: 'fail',
-          err: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
-    }
+  async findAll(page = 1, limit = 15, filter: FilterDto) {
+    return this.paginationService.paginate(
+      this.adminModel,
+      page,
+      limit,
+      filter,
+      ['email'], // Specify fields to apply search logic
+    );
   }
 
   async findAdminByRoleId(id: string) {

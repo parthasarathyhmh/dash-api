@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 
 import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
+import { CustomerModule } from './customer/customer.module';
 
 @Module({
   imports: [
@@ -31,6 +32,8 @@ import { RolesModule } from './role-permission/roles/roles.module';
     ModulesModule,
 
     RolesModule,
+
+    CustomerModule,
   ],
 })
 export class AppModule {}
