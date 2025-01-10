@@ -149,7 +149,6 @@ export class AuthService {
       page,
       limit,
       filter,
-      ['email'], // Specify fields to apply search logic
     );
   }
 
