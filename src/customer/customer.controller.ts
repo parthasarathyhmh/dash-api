@@ -21,7 +21,7 @@ export class CustomerController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.customerService.findOne(+id);
+  findOne(@Param('id') id: string): Promise<Customer> {
+    return this.customerService.findOne(id);
   }
 }
