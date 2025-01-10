@@ -7,7 +7,6 @@ export class PaginationService {
     page: number,
     limit: number,
     filter: FilterDto,
-    searchFields?: string[],
   ): Promise<{ items: T[]; pages: Page }> {
     console.log(filter);
     const skip = (page - 1) * limit;

@@ -97,7 +97,6 @@ export class RolesService {
       page,
       limit,
       filter,
-      ['roleName'], // Specify fields to apply search logic
     );
   }
 

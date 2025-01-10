@@ -24,7 +24,6 @@ export class ProductsService {
       page,
       limit,
       filter,
-      ['name'], // Specify fields to apply search logic
     );
 
     // Automatically transform items to match ProductDto structure
