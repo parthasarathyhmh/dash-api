@@ -51,8 +51,8 @@ export class Customer {
   @Prop({ required: true })
   mobile: string;
 
-  @Prop({ required: true })
-  passwordHash: string;
+  //   @Prop({ required: true })
+  //   passwordHash: string;
 
   //   @Prop()
   //   paymentType: string;
