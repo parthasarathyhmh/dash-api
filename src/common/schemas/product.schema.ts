@@ -3,25 +3,46 @@ import { HydratedDocument } from 'mongoose';
 
 export type ProductDocument = HydratedDocument<Product>;
 
-@Schema()
+@Schema({ collection: 'product' })
 export class Product {
-  @Prop({ required: false, index: true })
+  @Prop({ required: false })
   sku: string;
+
+  @Prop({ required: false })
+  austriaDtSku: string;
 
   @Prop({ required: false })
   name: string;
 
   @Prop({ required: false })
-  stock_status: StockStatus;
+  status: number;
 
   @Prop({ required: false })
-  thumbnail: [];
+  brandName: string;
 
   @Prop({ required: false })
-  packaging: string;
+  brandImage: string;
 
-  @Prop({})
-  quantity: number;
+  @Prop({ required: false })
+  categoryName: string;
+
+  @Prop({ required: false })
+  categoryId: number;
+
+  @Prop({ required: false })
+  distributorCode: number;
+
+  @Prop({ required: false })
+  thumbnail: string;
+
+  @Prop({ required: false })
+  uom: string;
+
+  @Prop({ required: false })
+  price: number;
+
+  @Prop({ required: false })
+  isReturnable: number;
 }
 
 export enum StockStatus {

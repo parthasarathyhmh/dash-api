@@ -38,12 +38,13 @@ export class PageDto {
 export class FilterDto {
   @ApiProperty({
     required: false,
-    description: 'Search query to filter results',
-    example: 'a',
+    description: 'Search filters applied to specific fields',
+    type: Object,
+    example: { name: 'jhon', email: 'j@gmai' },
   })
   @IsOptional()
-  @IsString()
-  search?: string;
+  @IsObject()
+  search?: Record<string, string>; // Accepts key-value pairs for searching
 
   @ApiProperty({
     required: false,
