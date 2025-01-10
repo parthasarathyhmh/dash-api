@@ -34,6 +34,10 @@ export const addressObjectSchema = SchemaFactory.createForClass(
 @Schema({ collection: 'customer', versionKey: false })
 export class Customer {
   @Prop({ required: false })
+  @Exclude()
+  customerId: number;
+
+  @Prop({ required: false })
   prefix: string;
 
   @Prop({ required: true })
@@ -51,23 +55,11 @@ export class Customer {
   @Prop({ required: true })
   mobile: string;
 
-  //   @Prop({ required: true })
-  //   passwordHash: string;
-
-  //   @Prop()
-  //   paymentType: string;
-
   @Prop({ required: true })
   countryCode: string;
 
-  //   @Prop()
-  //   dealer: string;
-
   @Prop({ required: false })
   dtCode: string;
-
-  //   @Prop({ required: true })
-  //   zipcode: string;
 
   @Prop({ required: true })
   consentAge: boolean;
@@ -84,55 +76,15 @@ export class Customer {
   @Prop({ required: true })
   customerAddressDefault: CustomerAddressDetails;
 
-  //   @Prop({ required: false })
-  //   salesOrganization: string;
-
-  //   @Prop({ required: false })
-  //   distributionChannel: string;
-
-  //   @Prop({ required: false })
-  //   division: string;
-
-  //   @Prop({ required: false })
-  //   customerSegment: string[];
-
-  //   @Prop({ required: false })
-  //   customerGroup: string;
-
-  //   @Prop({ required: false })
-  //   priceGroup: string;
-
-  //   @Prop({ required: false })
-  //   taxGroup: string;
-
-  //   @Prop({ required: false })
-  //   territory: string;
-
-  //   @Prop({ required: false })
-  //   retailerCode: string;
-
   @Prop({ required: false })
   @Exclude()
   failuresNum: number;
-
-  //   @Prop({ required: false })
-  //   @Exclude()
-  //   firstFailure: string;
 
   @Prop()
   createdAt: Date;
 
   @Prop()
   updatedAt: Date;
-
-  //   @Prop()
-  //   isAdmin: boolean;
-
-  //   @Prop()
-  //   companyId: string;
-
-  //   @Prop()
-  //   updatedAt: string;
 
   @Prop()
   isActive: boolean;
