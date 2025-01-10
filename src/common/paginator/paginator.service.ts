@@ -8,7 +8,7 @@ export class PaginationService {
     limit: number,
     filter: FilterDto,
     searchFields?: string[],
-  ) {
+  ): Promise<{ items: T[]; pages: Page }> {
     console.log(filter);
     const skip = (page - 1) * limit;
 
@@ -17,10 +17,14 @@ export class PaginationService {
     const query: Record<string, any> = {};
 
     // Apply search logic
-    if (search && searchFields && searchFields.length > 0) {
-      query.$or = searchFields.map((field) => ({
-        [field]: { $regex: search, $options: 'i' },
+    if (search) {
+      const searchConditions = Object.entries(search).map(([key, value]) => ({
+        [key]: { $regex: value, $options: 'i' },
       }));
+
+      if (searchConditions.length > 0) {
+        query.$and = searchConditions;
+      }
     }
 
     // Apply field-specific filters
