@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Post, Query, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Req,
+} from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
@@ -6,6 +15,7 @@ import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { AuthService } from './auth.service';
 import { LoginDto, LoginResponseDto } from './dto/login.dto';
 import { SignupDto, SignupResponseDto } from './dto/signup.dto';
+import { UpdateUserDto } from './dto/update-user-dto';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -56,14 +66,8 @@ export class AuthController {
     status: 400,
     description: 'BAD_REQUEST',
   })
-  async signup(@Body() signupDto: SignupDto) {
+  async signup(@Body() signupDto: SignupDto): Promise<SignupResponseDto> {
     return this.authService.signup(signupDto);
-  }
-
-  @Get('profile')
-  //@UseGuards(AuthGuard)
-  async getProfile(@Req() request: FastifyRequest) {
-    return this.authService.getProfile(request.user);
   }
 
   @Get('admins')
@@ -73,6 +77,20 @@ export class AuthController {
   ) {
     const { page, limit } = query;
     return this.authService.findAll(page, limit, filter);
+  }
+
+  @Patch('admin/:id')
+  @ApiOperation({ summary: 'Update User' })
+  @ApiResponse({ status: 200, description: 'User updated successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid request data' })
+  async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+    return await this.authService.update(id, updateUserDto);
+  }
+
+  @Get('profile')
+  //@UseGuards(AuthGuard)
+  async getProfile(@Req() request: FastifyRequest) {
+    return this.authService.getProfile(request.user);
   }
 
   // @Get('/getcurrentuserrolename/:id')

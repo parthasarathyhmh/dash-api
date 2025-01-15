@@ -1,14 +1,23 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class SignupDto {
   @ApiProperty({
-    description: 'Admin email address',
+    description: 'Name',
+    example: 'Jhon',
+    type: String,
+  })
+  @IsNotEmpty()
+  @IsString()
+  name: string;
+
+  @ApiProperty({
+    description: 'Email',
     example: 'admin@example.com',
     type: String,
   })
   @IsNotEmpty()
-  @IsEmail()
+  @IsString()
   email: string;
 
   @ApiProperty({
@@ -21,11 +30,11 @@ export class SignupDto {
 
   @ApiProperty({
     description: 'Role of the user',
-    example: 'admin',
+    example: ['admin'],
     type: String,
   })
   @IsNotEmpty()
-  role: string;
+  roles: string[];
 
   @ApiProperty({
     description: 'status',

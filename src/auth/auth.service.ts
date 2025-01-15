@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -18,7 +19,8 @@ import {
 import { RecaptchaService } from '../recaptcha/recaptcha.service';
 import { authRepository } from './auth.repository';
 import { LoginDto } from './dto/login.dto';
-import { SignupDto } from './dto/signup.dto';
+import { SignupDto, SignupResponseDto } from './dto/signup.dto';
+import { UpdateUserDto } from './dto/update-user-dto';
 import { Admin } from './schemas/admin.schema';
 
 const ARGON2_MEM = 1024; // Reduced memory cost to 1024 KiB (1 MiB)
@@ -72,7 +74,7 @@ export class AuthService {
     const payload = {
       _id: admin._id,
       email: admin.email,
-      role: admin.role,
+      role: admin.roles,
     };
 
     const token = await this.jwtService.signAsync(payload, {
@@ -82,20 +84,26 @@ export class AuthService {
     return { token, id: admin._id.toString() };
   }
 
-  async signup(signupDto: SignupDto): Promise<{ token: string; id: string }> {
-    const { email, password, role, status } = signupDto;
+  async signup(signupDto: SignupDto): Promise<SignupResponseDto> {
+    const { name, email, password, roles, status } = signupDto;
 
     const existingAdmin = await this.adminModel.findOne({ email });
     if (existingAdmin) {
       throw new BadRequestException('Admin with this email already exists.');
     }
 
-    const roles = await this.rolesModel.findOne({ roleName: role });
+    // Fetch the roles based on the role names provided in the DTO
+    const roleDocuments = await this.rolesModel.find({
+      roleName: { $in: roles },
+    });
 
     // If the role is not found, throw an error
-    if (!roles) {
-      throw new BadRequestException(`Role "${role}" not found`);
+    if (!roleDocuments.length) {
+      throw new BadRequestException(
+        `One or more roles not found: ${roles.join(', ')}`,
+      );
     }
+    const roleIds = roleDocuments.map((role) => role._id);
 
     const salt = randomBytes(SALT_LENGTH);
     const hashedPassword = await argon2.hash(password, {
@@ -107,9 +115,10 @@ export class AuthService {
 
     const currentTimeInMs = Date.now();
     const newAdmin = new this.adminModel({
+      name,
       email,
       password: hashedPassword,
-      role: roles._id,
+      roles: roleIds,
       status,
       password_updatedAt: currentTimeInMs,
     });
@@ -119,7 +128,7 @@ export class AuthService {
     const payload = {
       _id: savedAdmin._id,
       email: savedAdmin.email,
-      role: savedAdmin.role,
+      role: savedAdmin.roles,
     };
 
     const token = await this.jwtService.signAsync(payload, {
@@ -128,6 +137,80 @@ export class AuthService {
     });
 
     return { token, id: savedAdmin._id.toString() };
+  }
+
+  async findAll(page = 1, limit = 15, filter: FilterDto) {
+    return this.paginationService.paginate(
+      this.adminModel,
+      page,
+      limit,
+      filter,
+      ['roles'],
+      ['-password', '-passwordResetHash'],
+    );
+  }
+
+  async update(
+    userId: string,
+    updateUserDto: UpdateUserDto,
+  ): Promise<{ success: boolean; message: string }> {
+    const updatedFields: any = updateUserDto;
+    // Fetch the existing user
+    const existingUser = await this.adminModel.findById(userId);
+    if (!existingUser) {
+      throw new NotFoundException(`User with ID "${userId}" not found`);
+    }
+
+    // Handle email uniqueness
+    if (updateUserDto.email && updateUserDto.email !== existingUser.email) {
+      const emailExists = await this.adminModel.findOne({
+        email: updateUserDto.email,
+      });
+      if (emailExists) {
+        throw new BadRequestException('Email already in use');
+      }
+      updatedFields.email = updateUserDto.email;
+    }
+
+    // Update roles if provided
+    if (updateUserDto.roles) {
+      const roleDocuments = await this.rolesModel.find({
+        roleName: { $in: updateUserDto.roles },
+      });
+
+      if (roleDocuments.length !== updateUserDto.roles.length) {
+        const missingRoles = updateUserDto.roles.filter(
+          (role) => !roleDocuments.find((r) => r.roleName === role),
+        );
+        throw new BadRequestException(
+          `Roles not found: ${missingRoles.join(', ')}`,
+        );
+      }
+
+      updatedFields.roles = roleDocuments.map((role) => role._id); // Map to ObjectIds
+    }
+
+    // Handle password updates securely
+    if (updateUserDto.password) {
+      const hashedPassword = await argon2.hash(updateUserDto.password, {
+        salt: randomBytes(SALT_LENGTH),
+        timeCost: 3,
+        memoryCost: ARGON2_MEM,
+        parallelism: 1,
+      });
+      updatedFields.password = hashedPassword;
+      updatedFields.passwordUpdatedAt = new Date();
+    }
+
+    // Update user data
+    await this.adminModel.findByIdAndUpdate(userId, updatedFields, {
+      new: true,
+    });
+
+    return {
+      success: true,
+      message: 'User updated successfully!',
+    };
   }
 
   async getProfile(userData) {
@@ -141,15 +224,6 @@ export class AuthService {
     return {
       userData: adminData,
     };
-  }
-
-  async findAll(page = 1, limit = 15, filter: FilterDto) {
-    return this.paginationService.paginate(
-      this.adminModel,
-      page,
-      limit,
-      filter,
-    );
   }
 
   async findAdminByRoleId(id: string) {
