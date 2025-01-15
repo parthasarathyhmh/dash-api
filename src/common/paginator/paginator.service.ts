@@ -7,6 +7,8 @@ export class PaginationService {
     page: number,
     limit: number,
     filter: FilterDto,
+    populateFields?: string[],
+    excludeFields?: string[],
   ): Promise<{ items: T[]; pages: Page }> {
     console.log(filter);
     const skip = (page - 1) * limit;
@@ -38,7 +40,14 @@ export class PaginationService {
     console.log(JSON.stringify(query));
     // Execute query with pagination
     const [data, total] = await Promise.all([
-      model.find(query).sort(sortOptions).skip(skip).limit(limit).exec(),
+      model
+        .find(query)
+        .select(excludeFields)
+        .populate(populateFields)
+        .sort(sortOptions)
+        .skip(skip)
+        .limit(limit)
+        .exec(),
       model.countDocuments(query),
     ]);
 
