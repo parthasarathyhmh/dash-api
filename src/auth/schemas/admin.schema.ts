@@ -4,8 +4,11 @@ import { Role } from 'src/role-permission/roles/schemas/roles.schema';
 
 export type AdminDocument = HydratedDocument<Admin>;
 
-@Schema()
+@Schema({ versionKey: false })
 export class Admin {
+  @Prop({ required: true })
+  name: string;
+
   @Prop({ required: true, unique: true })
   email: string;
 
@@ -13,13 +16,13 @@ export class Admin {
   password: string;
 
   @Prop({
-    type: SchemaTypes.ObjectId,
+    type: [SchemaTypes.ObjectId],
     ref: Role.name,
   })
-  role?: Role;
+  roles?: Role[];
 
   @Prop({ required: false })
-  passwordUpdatedAt: number; // timestamp in milliseconds
+  passwordUpdatedAt: Date;
 
   @Prop({ required: false })
   passwordResetSent?: boolean;

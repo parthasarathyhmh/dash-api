@@ -41,7 +41,7 @@ export class AuthGuard implements CanActivate {
         secret: this.jwtSecret,
       });
 
-      const authUser = payload as AuthUser;
+      const authUser = payload;
       request.user = authUser;
 
       const requiredPermissions = this.reflector.get<string[]>(

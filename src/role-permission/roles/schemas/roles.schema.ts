@@ -5,6 +5,7 @@ export type RolesDocument = HydratedDocument<Role>;
 
 @Schema({
   collection: 'roles',
+  versionKey: false,
 })
 export class Role {
   @Prop({ required: true })
