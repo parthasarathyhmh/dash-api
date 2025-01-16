@@ -19,9 +19,13 @@ export class PaginationService {
 
     // Apply search logic
     if (search) {
-      const searchConditions = Object.entries(search).map(([key, value]) => ({
-        [key]: { $regex: value, $options: 'i' },
-      }));
+      const searchConditions = Object.entries(search)
+        .filter(
+          ([_, value]) => value !== undefined && value !== null && value !== '',
+        ) // Exclude empty or null search values
+        .map(([key, value]) => ({
+          [key]: { $regex: value, $options: 'i' },
+        }));
 
       if (searchConditions.length > 0) {
         query.$and = searchConditions;
