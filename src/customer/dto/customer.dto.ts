@@ -2,52 +2,56 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
 
 export class CustomerAddressDetailsDto {
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  customerNumber?: string;
+  customerNumber: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   email: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   businessName: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   street: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  city?: string;
+  city: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  country?: string;
+  country: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   defaultAddress: boolean;
 }
 export class CustomerDto {
-  @ApiProperty({ required: true })
+  @ApiProperty()
+  @Expose()
+  _id: string;
+
+  @ApiProperty()
   @Expose()
   customerId: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  prefix?: string;
+  prefix: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   firstName: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  middleName?: string;
+  middleName: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   lastName: string;
 
@@ -55,35 +59,35 @@ export class CustomerDto {
   @Expose()
   email: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   mobile: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   countryCode: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  dtCode?: string;
+  dtCode: string;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   consentAge: boolean;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   consentPrivacy: boolean;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  consentMobileCommunication?: boolean;
+  consentMobileCommunication: boolean;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  consentEmailCommunication?: boolean;
+  consentEmailCommunication: boolean;
 
-  @ApiProperty({ required: true })
+  @ApiProperty()
   @Expose()
   @Type(() => CustomerAddressDetailsDto)
   customerAddressDefault: CustomerAddressDetailsDto;
@@ -100,11 +104,11 @@ export class CustomerDto {
   @Expose()
   isActive: boolean;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  defaultBilling?: number;
+  defaultBilling: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  defaultShipping?: number;
+  defaultShipping: number;
 }

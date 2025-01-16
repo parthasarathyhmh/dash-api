@@ -3,59 +3,59 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class ProductDto {
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  _id?: string;
+  _id: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  sku?: string;
+  sku: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  austriaDtSku?: string;
+  austriaDtSku: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  name?: string;
+  name: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  status?: number;
+  status: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  brandName?: string;
+  brandName: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  brandImage?: string;
+  brandImage: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  categoryName?: string;
+  categoryName: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  categoryId?: number;
+  categoryId: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  distributorCode?: number;
+  distributorCode: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  thumbnail?: string;
+  thumbnail: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  uom?: string;
+  uom: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  price?: number;
+  price: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   @Expose()
-  isReturnable?: number;
+  isReturnable: number;
 }

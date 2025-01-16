@@ -4,23 +4,23 @@ import { Expose } from 'class-transformer';
 export class OrderDto {
   @ApiProperty()
   @Expose()
-  _id?: string;
+  _id: string;
 
   @ApiProperty()
   @Expose()
-  customerId?: string;
+  customerId: string;
 
   @ApiProperty()
   @Expose()
-  extOrderId?: string;
+  extOrderId: string;
 
   @ApiProperty()
   @Expose()
-  erpOrderNumber?: string;
+  erpOrderNumber: string;
 
   @ApiProperty()
   @Expose()
-  erpOrderStatus?: string;
+  erpOrderStatus: string;
 
   @ApiProperty()
   @Expose()
@@ -60,11 +60,11 @@ export class OrderDto {
 
   @ApiProperty()
   @Expose()
-  deliveryCost?: number;
+  deliveryCost: number;
 
   @ApiProperty()
   @Expose()
-  deliveryDate?: Date;
+  deliveryDate: Date;
 
   @ApiProperty()
   @Expose()
@@ -76,9 +76,9 @@ export class OrderDto {
 
   @ApiProperty()
   @Expose()
-  totalItemCount?: number;
+  totalItemCount: number;
 
   @ApiProperty()
   @Expose()
-  grandTotal?: number;
+  grandTotal: number;
 }
