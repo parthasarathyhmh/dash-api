@@ -9,6 +9,7 @@ import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
 import { CustomerModule } from './customer/customer.module';
 import { ProductsModule } from './products/products.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -37,6 +38,8 @@ import { ProductsModule } from './products/products.module';
     CustomerModule,
 
     ProductsModule,
+
+    OrdersModule,
   ],
 })
 export class AppModule {}
