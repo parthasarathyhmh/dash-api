@@ -5,6 +5,10 @@ import { Expose } from 'class-transformer';
 export class ProductDto {
   @ApiProperty({ required: false })
   @Expose()
+  _id?: string;
+
+  @ApiProperty({ required: false })
+  @Expose()
   sku?: string;
 
   @ApiProperty({ required: false })
