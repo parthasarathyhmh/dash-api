@@ -34,7 +34,13 @@ export class PaginationService {
 
     // Apply field-specific filters
     if (filters) {
-      Object.assign(query, filters);
+      const validFilters = Object.entries(filters).filter(
+        ([_, value]) => value !== undefined && value !== null && value !== '',
+      ); // Exclude empty or null filter values
+
+      for (const [key, value] of validFilters) {
+        query[key] = value; // Add valid filters to the query
+      }
     }
 
     // Build sort options
