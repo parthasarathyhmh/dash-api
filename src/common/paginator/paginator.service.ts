@@ -19,14 +19,7 @@ export class PaginationService {
 
     // Apply search logic
     if (search) {
-      const searchConditions = Object.entries(search)
-        .filter(
-          ([_, value]) => value !== undefined && value !== null && value !== '',
-        ) // Exclude empty or null search values
-        .map(([key, value]) => ({
-          [key]: { $regex: value, $options: 'i' },
-        }));
-
+      const searchConditions = this.buildSearchConditions(search, model);
       if (searchConditions.length > 0) {
         query.$and = searchConditions;
       }
@@ -39,7 +32,7 @@ export class PaginationService {
       ); // Exclude empty or null filter values
 
       for (const [key, value] of validFilters) {
-        query[key] = value; // Add valid filters to the query
+        query[key] = value;
       }
     }
 
@@ -48,7 +41,7 @@ export class PaginationService {
       ? { [sortField]: sortOrder === 'ASC' ? 1 : -1 }
       : {};
     console.log(JSON.stringify(query));
-    // Execute query with pagination
+
     const [data, total] = await Promise.all([
       model
         .find(query)
@@ -69,7 +62,32 @@ export class PaginationService {
     };
   }
 
-  pageData(page: number, limit: number, total: number): Page {
+  private buildSearchConditions<T>(
+    search: Record<string, string>,
+    model: Model<T>,
+  ): Record<string, any>[] {
+    const searchConditions: Record<string, any>[] = [];
+    const schemaPaths = model.schema.paths;
+
+    for (const [key, value] of Object.entries(search)) {
+      if (value !== undefined && value !== null && value !== '') {
+        const schemaType = schemaPaths[key]; // Get field type from schema
+        if (schemaType && schemaType.instance === 'String') {
+          // Apply regex only for string fields
+          searchConditions.push({ [key]: { $regex: value, $options: 'i' } });
+        } else if (schemaType && schemaType.instance === 'Number') {
+          // Perform exact match for numeric fields
+          searchConditions.push({ [key]: Number(value) });
+        } else {
+          throw new Error(`Unsupported field type for search: ${key}`);
+        }
+      }
+    }
+
+    return searchConditions;
+  }
+
+  private pageData(page: number, limit: number, total: number): Page {
     const totalPages = Math.ceil(total / limit);
     return {
       currentPage: page,
