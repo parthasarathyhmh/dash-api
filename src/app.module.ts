@@ -5,12 +5,13 @@ import * as Joi from 'joi';
 import configuration from './app.config';
 import { AuthModule } from './auth/auth.module';
 
+import { CategoryModule } from './category/category.module';
+import { CustomerModule } from './customer/customer.module';
+import { OrdersModule } from './orders/orders.module';
+import { ProductsModule } from './products/products.module';
 import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
-import { CustomerModule } from './customer/customer.module';
-import { ProductsModule } from './products/products.module';
-import { OrdersModule } from './orders/orders.module';
-import { CategoryModule } from './category/category.module';
+import { RulesModule } from './rules/rules.module';
 
 @Module({
   imports: [
@@ -43,6 +44,8 @@ import { CategoryModule } from './category/category.module';
     OrdersModule,
 
     CategoryModule,
+
+    RulesModule,
   ],
 })
 export class AppModule {}

@@ -39,7 +39,7 @@ export class OrdersService {
   async findOne(id: string): Promise<OrderDto> {
     const product = await this.orderModel.findById(id);
     if (!product) {
-      throw new NotFoundException('Product not found');
+      throw new NotFoundException('Order not found');
     }
     const transformedItems = plainToInstance(OrderDto, product, {
       excludeExtraneousValues: true, // Ensures only @Expose fields are included
