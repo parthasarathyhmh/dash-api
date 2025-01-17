@@ -8,6 +8,14 @@ export class OrderDto {
 
   @ApiProperty()
   @Expose()
+  entityId: number;
+
+  @ApiProperty()
+  @Expose()
+  quoteId: number;
+
+  @ApiProperty()
+  @Expose()
   customerId: string;
 
   @ApiProperty()

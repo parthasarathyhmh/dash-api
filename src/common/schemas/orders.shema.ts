@@ -8,6 +8,12 @@ export class Order {
   @Prop({ required: false, type: String })
   customerId: string;
 
+  @Prop({ required: true })
+  entityId: string;
+
+  @Prop({ required: true })
+  quoteId: number;
+
   @Prop({ required: false })
   extOrderId: string;
 
