@@ -48,7 +48,7 @@ export class CategoryService {
     const paginationMeta = this.paginationService.pageData(
       page,
       limit,
-      flattenedCategories.length,
+      filteredCategories.length,
     );
     return {
       items: paginatedCategories,
