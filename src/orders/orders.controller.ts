@@ -11,7 +11,7 @@ export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Customer List' })
+  @ApiOperation({ summary: 'Order List' })
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,

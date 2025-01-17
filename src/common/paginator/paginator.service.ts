@@ -87,7 +87,7 @@ export class PaginationService {
     return searchConditions;
   }
 
-  private pageData(page: number, limit: number, total: number): Page {
+  public pageData(page: number, limit: number, total: number): Page {
     const totalPages = Math.ceil(total / limit);
     return {
       currentPage: page,
