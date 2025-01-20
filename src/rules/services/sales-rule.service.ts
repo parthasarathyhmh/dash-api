@@ -3,13 +3,13 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
-import { Catalogrule } from 'src/common/schemas/catalog-rules.schema';
+import { Salesrule } from 'src/common/schemas/sales-rule.schema';
 
 @Injectable()
-export class CatalogService {
+export class SalesruleService {
   constructor(
-    @InjectModel(Catalogrule.name)
-    private readonly catalogruleModel: Model<Catalogrule>,
+    @InjectModel(Salesrule.name)
+    private readonly salesruleModel: Model<Salesrule>,
     private readonly paginationService: PaginationService,
   ) {}
 
@@ -17,17 +17,17 @@ export class CatalogService {
     page = 1,
     limit = 15,
     filter: FilterDto,
-  ): Promise<Paginated<Catalogrule>> {
+  ): Promise<Paginated<Salesrule>> {
     return this.paginationService.paginate(
-      this.catalogruleModel,
+      this.salesruleModel,
       page,
       limit,
       filter,
     );
   }
 
-  async findOne(id: string): Promise<Catalogrule> {
-    const product = await this.catalogruleModel.findOne({ id });
+  async findOne(id: string): Promise<Salesrule> {
+    const product = await this.salesruleModel.findOne({ id });
     if (!product) {
       throw new NotFoundException('Rule not found');
     }

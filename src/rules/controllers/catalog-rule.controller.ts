@@ -2,8 +2,8 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
-import { Catalogrule } from 'src/common/schemas/catalog-rules.schema';
-import { CatalogService } from '../services/catalog-rules.service';
+import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
+import { CatalogService } from '../services/catalog-rule.service';
 
 @ApiTags('Catalog Rules')
 @Controller('rules/catalog')
