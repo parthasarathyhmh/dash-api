@@ -14,6 +14,7 @@ import { RolesModule } from './role-permission/roles/roles.module';
 import { RulesModule } from './rules/rules.module';
 import { PricesModule } from './prices/prices.module';
 import { InventoryModule } from './inventory/inventory.module';
+import { RoutingModule } from './routing/routing.module';
 
 @Module({
   imports: [
@@ -52,6 +53,8 @@ import { InventoryModule } from './inventory/inventory.module';
     PricesModule,
 
     InventoryModule,
+
+    RoutingModule,
   ],
 })
 export class AppModule {}
