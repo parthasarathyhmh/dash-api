@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
@@ -17,10 +17,5 @@ export class PricesController {
   ): Promise<Paginated<Price>> {
     const { page, limit } = query;
     return this.pricesService.findAll(page, limit, filter);
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string): Promise<Price> {
-    return this.pricesService.findOne(id);
   }
 }

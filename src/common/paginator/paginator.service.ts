@@ -62,6 +62,110 @@ export class PaginationService {
     };
   }
 
+  async complexPaginate<T>(
+    model: Model<T>,
+    page: number,
+    limit: number,
+    filter: FilterDto,
+    populateFields?: string[],
+    excludeFields?: string[],
+  ): Promise<{ items: T[]; pages: Page }> {
+    console.log(filter);
+    const skip = (page - 1) * limit;
+
+    const { search, filters, sortField, sortOrder } = filter;
+
+    // Initialize query as an array to support spreading
+    const query: any[] = [];
+
+    // Apply search logic
+    if (search) {
+      const searchConditions = this.buildSearchConditions(search, model);
+      if (searchConditions.length > 0) {
+        query.push({ $match: { $and: searchConditions } });
+      }
+    }
+
+    // Apply field-specific filters
+    if (filters) {
+      const validFilters = Object.entries(filters).filter(
+        ([_, value]) => value !== undefined && value !== null && value !== '',
+      ); // Exclude empty or null filter values
+
+      validFilters.forEach(([key, value]) => {
+        query.push({ $match: { [key]: value } });
+      });
+    }
+
+    // Build sort options
+    const sortOptions: Record<string, SortOrder> = sortField
+      ? { [sortField]: sortOrder === 'ASC' ? 1 : -1 }
+      : {};
+
+    // Aggregation pipeline for joining collections
+    const aggregationPipeline = [
+      ...query,
+      {
+        $lookup: {
+          from: 'product',
+          localField: 'sku',
+          foreignField: 'sku',
+          as: 'product',
+        },
+      },
+      {
+        $unwind: {
+          path: '$product',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $lookup: {
+          from: 'pricegroups',
+          localField: 'price_group',
+          foreignField: 'price_group',
+          as: 'pricegroup',
+        },
+      },
+      {
+        $unwind: {
+          path: '$pricegroup',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $project: {
+          'product.sku': 1,
+          'product.name': 1,
+          'product.price': 1,
+          pricegroup: 1,
+          _id: 0,
+        },
+      },
+      {
+        $skip: skip,
+      },
+      {
+        $limit: limit,
+      },
+      {
+        $sort: sortOptions,
+      },
+    ];
+
+    const [data, total] = await Promise.all([
+      model.aggregate(aggregationPipeline),
+      model.countDocuments(query),
+    ]);
+
+    const paginationMeta = this.pageData(page, limit, total);
+
+    return {
+      items: data,
+      pages: paginationMeta,
+    };
+  }
+
   private buildSearchConditions<T>(
     search: Record<string, string>,
     model: Model<T>,

@@ -18,7 +18,7 @@ export class PricesService {
     limit = 15,
     filter: FilterDto,
   ): Promise<Paginated<Price>> {
-    return this.paginationService.paginate(
+    return this.paginationService.complexPaginate(
       this.priceModel,
       page,
       limit,
