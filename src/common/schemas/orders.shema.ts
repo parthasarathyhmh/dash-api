@@ -9,7 +9,7 @@ export class Order {
   customerId: string;
 
   @Prop({ required: true })
-  entityId: string;
+  entityId: number;
 
   @Prop({ required: true })
   quoteId: number;

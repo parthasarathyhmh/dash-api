@@ -27,11 +27,11 @@ export class SalesruleService {
   }
 
   async findOne(id: string): Promise<Salesrule> {
-    const product = await this.salesruleModel.findOne({ id });
-    if (!product) {
+    const rule = await this.salesruleModel.findOne({ id });
+    if (!rule) {
       throw new NotFoundException('Rule not found');
     }
 
-    return product;
+    return rule;
   }
 }

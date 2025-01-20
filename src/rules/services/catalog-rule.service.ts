@@ -27,11 +27,11 @@ export class CatalogService {
   }
 
   async findOne(id: string): Promise<Catalogrule> {
-    const product = await this.catalogruleModel.findOne({ id });
-    if (!product) {
+    const rule = await this.catalogruleModel.findOne({ id });
+    if (!rule) {
       throw new NotFoundException('Rule not found');
     }
 
-    return product;
+    return rule;
   }
 }

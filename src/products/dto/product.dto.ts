@@ -58,4 +58,8 @@ export class ProductDto {
   @ApiProperty()
   @Expose()
   isReturnable: number;
+
+  @ApiProperty()
+  @Expose()
+  quantityAndStockStatus: number;
 }

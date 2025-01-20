@@ -12,6 +12,8 @@ import { ProductsModule } from './products/products.module';
 import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
 import { RulesModule } from './rules/rules.module';
+import { PricesModule } from './prices/prices.module';
+import { InventoryModule } from './inventory/inventory.module';
 
 @Module({
   imports: [
@@ -46,6 +48,10 @@ import { RulesModule } from './rules/rules.module';
     CategoryModule,
 
     RulesModule,
+
+    PricesModule,
+
+    InventoryModule,
   ],
 })
 export class AppModule {}
