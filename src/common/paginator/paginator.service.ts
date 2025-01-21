@@ -1,5 +1,6 @@
 import { Model, SortOrder } from 'mongoose';
 import { FilterDto, Page } from '../dtos/pagination-dto';
+import { getModulePipeline } from './pipeline.service';
 
 export class PaginationService {
   async paginate<T>(
@@ -9,15 +10,15 @@ export class PaginationService {
     filter: FilterDto,
     populateFields?: string[],
     excludeFields?: string[],
+    moduleName?: string,
   ): Promise<{ items: T[]; pages: Page }> {
-    console.log(filter);
     const skip = (page - 1) * limit;
-
     const { search, filters, sortField, sortOrder } = filter;
 
+    // Initialize query for simple mode
     const query: Record<string, any> = {};
 
-    // Apply search logic
+    // Search logic
     if (search) {
       const searchConditions = this.buildSearchConditions(search, model);
       if (searchConditions.length > 0) {
@@ -29,167 +30,53 @@ export class PaginationService {
     if (filters) {
       const validFilters = Object.entries(filters).filter(
         ([_, value]) => value !== undefined && value !== null && value !== '',
-      ); // Exclude empty or null filter values
-
+      );
       for (const [key, value] of validFilters) {
         query[key] = value;
       }
     }
 
-    // Build sort options
+    // Sorting options
     const sortOptions: Record<string, SortOrder> = sortField
       ? { [sortField]: sortOrder === 'ASC' ? 1 : -1 }
-      : {};
-    console.log(JSON.stringify(query));
+      : { _id: 1 };
 
-    const [data, total] = await Promise.all([
-      model
-        .find(query)
-        .select(excludeFields)
-        .populate(populateFields)
-        .sort(sortOptions)
-        .skip(skip)
-        .limit(limit)
-        .exec(),
-      model.countDocuments(query),
-    ]);
+    // module specific
+    if (moduleName) {
+      // Fetch the pipeline dynamically
+      const modulePipeline = getModulePipeline(moduleName);
+      const aggregationPipeline = [
+        { $match: query },
+        ...modulePipeline,
+        { $skip: skip },
+        { $limit: limit },
+        { $sort: sortOptions },
+      ];
 
-    const paginationMeta = this.pageData(page, limit, total);
+      const [data, total] = await Promise.all([
+        model.aggregate(aggregationPipeline),
+        model.countDocuments(query),
+      ]);
 
-    return {
-      items: data,
-      pages: paginationMeta,
-    };
-  }
+      const paginationMeta = this.pageData(page, limit, total);
+      return { items: data, pages: paginationMeta };
+    } else {
+      // Simple query mode
+      const [data, total] = await Promise.all([
+        model
+          .find(query)
+          .select(excludeFields)
+          .populate(populateFields)
+          .sort(sortOptions)
+          .skip(skip)
+          .limit(limit)
+          .exec(),
+        model.countDocuments(query),
+      ]);
 
-  async complexPaginate<T>(
-    model: Model<T>,
-    page: number,
-    limit: number,
-    filter: FilterDto,
-    moduleName: string,
-  ): Promise<{ items: T[]; pages: Page }> {
-    const skip = (page - 1) * limit;
-
-    const { search, filters, sortField, sortOrder } = filter;
-
-    // Initialize query as an array to support spreading
-    const query: any[] = [];
-
-    // Apply search logic
-    if (search) {
-      const searchConditions = this.buildSearchConditions(search, model);
-      if (searchConditions.length > 0) {
-        query.push({ $match: { $and: searchConditions } });
-      }
+      const paginationMeta = this.pageData(page, limit, total);
+      return { items: data, pages: paginationMeta };
     }
-
-    // Apply field-specific filters
-    if (filters) {
-      const validFilters = Object.entries(filters).filter(
-        ([_, value]) => value !== undefined && value !== null && value !== '',
-      ); // Exclude empty or null filter values
-
-      validFilters.forEach(([key, value]) => {
-        query.push({ $match: { [key]: value } });
-      });
-    }
-
-    // Build sort options
-    const sortOptions: Record<string, SortOrder> = sortField
-      ? { [sortField]: sortOrder === 'ASC' ? 1 : -1 }
-      : {};
-
-    // Module-specific pipelines
-    const modulePipelines: Record<string, any[]> = {
-      Tax: [
-        {
-          $lookup: {
-            from: 'product',
-            localField: 'sku',
-            foreignField: 'sku',
-            as: 'sku',
-          },
-        },
-        {
-          $unwind: {
-            path: '$sku',
-            preserveNullAndEmptyArrays: true,
-          },
-        },
-      ],
-      Price: [
-        {
-          $lookup: {
-            from: 'product',
-            localField: 'sku',
-            foreignField: 'sku',
-            as: 'sku',
-          },
-        },
-        {
-          $unwind: {
-            path: '$sku',
-            preserveNullAndEmptyArrays: true,
-          },
-        },
-        {
-          $lookup: {
-            from: 'pricegroups',
-            localField: 'price_group',
-            foreignField: 'price_group',
-            as: 'pricegroup',
-          },
-        },
-        {
-          $unwind: {
-            path: '$pricegroup',
-            preserveNullAndEmptyArrays: true,
-          },
-        },
-        {
-          $project: {
-            price: 1,
-            ecc_discount: 1,
-            'sku.sku': 1,
-            'sku.name': 1,
-            'sku.price': 1,
-            pricegroup: 1,
-            _id: 0,
-          },
-        },
-      ],
-    };
-
-    // Fetch the pipeline for the given module or default to an empty array
-    const modulePipeline = modulePipelines[moduleName] || [];
-
-    // Aggregation pipeline
-    const aggregationPipeline = [
-      ...query,
-      ...modulePipeline,
-      {
-        $skip: skip,
-      },
-      {
-        $limit: limit,
-      },
-      {
-        $sort: sortOptions,
-      },
-    ];
-
-    const [data, total] = await Promise.all([
-      model.aggregate(aggregationPipeline),
-      model.countDocuments(query),
-    ]);
-
-    const paginationMeta = this.pageData(page, limit, total);
-
-    return {
-      items: data,
-      pages: paginationMeta,
-    };
   }
 
   private buildSearchConditions<T>(

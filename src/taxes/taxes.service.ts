@@ -18,11 +18,13 @@ export class TaxesService {
     limit = 15,
     filter: FilterDto,
   ): Promise<Paginated<Tax>> {
-    return this.paginationService.complexPaginate(
+    return this.paginationService.paginate(
       this.priceModel,
       page,
       limit,
       filter,
+      undefined,
+      undefined,
       'Tax',
     );
   }
