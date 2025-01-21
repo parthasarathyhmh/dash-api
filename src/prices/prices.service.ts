@@ -23,6 +23,7 @@ export class PricesService {
       page,
       limit,
       filter,
+      'Price',
     );
   }
 

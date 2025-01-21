@@ -67,10 +67,8 @@ export class PaginationService {
     page: number,
     limit: number,
     filter: FilterDto,
-    populateFields?: string[],
-    excludeFields?: string[],
+    moduleName: string,
   ): Promise<{ items: T[]; pages: Page }> {
-    console.log(filter);
     const skip = (page - 1) * limit;
 
     const { search, filters, sortField, sortOrder } = filter;
@@ -102,46 +100,74 @@ export class PaginationService {
       ? { [sortField]: sortOrder === 'ASC' ? 1 : -1 }
       : {};
 
-    // Aggregation pipeline for joining collections
+    // Module-specific pipelines
+    const modulePipelines: Record<string, any[]> = {
+      Tax: [
+        {
+          $lookup: {
+            from: 'product',
+            localField: 'sku',
+            foreignField: 'sku',
+            as: 'sku',
+          },
+        },
+        {
+          $unwind: {
+            path: '$sku',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+      ],
+      Price: [
+        {
+          $lookup: {
+            from: 'product',
+            localField: 'sku',
+            foreignField: 'sku',
+            as: 'sku',
+          },
+        },
+        {
+          $unwind: {
+            path: '$sku',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        {
+          $lookup: {
+            from: 'pricegroups',
+            localField: 'price_group',
+            foreignField: 'price_group',
+            as: 'pricegroup',
+          },
+        },
+        {
+          $unwind: {
+            path: '$pricegroup',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        {
+          $project: {
+            price: 1,
+            ecc_discount: 1,
+            'sku.sku': 1,
+            'sku.name': 1,
+            'sku.price': 1,
+            pricegroup: 1,
+            _id: 0,
+          },
+        },
+      ],
+    };
+
+    // Fetch the pipeline for the given module or default to an empty array
+    const modulePipeline = modulePipelines[moduleName] || [];
+
+    // Aggregation pipeline
     const aggregationPipeline = [
       ...query,
-      {
-        $lookup: {
-          from: 'product',
-          localField: 'sku',
-          foreignField: 'sku',
-          as: 'product',
-        },
-      },
-      {
-        $unwind: {
-          path: '$product',
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
-        $lookup: {
-          from: 'pricegroups',
-          localField: 'price_group',
-          foreignField: 'price_group',
-          as: 'pricegroup',
-        },
-      },
-      {
-        $unwind: {
-          path: '$pricegroup',
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
-        $project: {
-          'product.sku': 1,
-          'product.name': 1,
-          'product.price': 1,
-          pricegroup: 1,
-          _id: 0,
-        },
-      },
+      ...modulePipeline,
       {
         $skip: skip,
       },
