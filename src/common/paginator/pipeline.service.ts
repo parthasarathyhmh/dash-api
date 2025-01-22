@@ -15,16 +15,6 @@ export const getModulePipeline = (moduleName: string): any[] => {
           preserveNullAndEmptyArrays: true,
         },
       },
-      {
-        $project: {
-          dtCode: 1,
-          quantity: 1,
-          'sku.sku': 1,
-          'sku.name': 1,
-          'sku.price': 1,
-          isUnlimited: 1,
-        },
-      },
     ],
     Tax: [
       {
@@ -69,16 +59,6 @@ export const getModulePipeline = (moduleName: string): any[] => {
         $unwind: {
           path: '$pricegroup',
           preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
-        $project: {
-          price: 1,
-          ecc_discount: 1,
-          'sku.sku': 1,
-          'sku.name': 1,
-          'sku.price': 1,
-          pricegroup: 1,
         },
       },
     ],

@@ -3,12 +3,12 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { NormalInventory } from 'src/common/schemas/inventory.schema';
-import { InventoryService } from './inventory.service';
+import { NormalInventoryService } from '../services/normal-inventory.service';
 
 @ApiTags('Inventory')
-@Controller('inventory')
-export class InventoryController {
-  constructor(private readonly inventoryService: InventoryService) {}
+@Controller('inventory/normal')
+export class NormalInventoryController {
+  constructor(private readonly inventoryService: NormalInventoryService) {}
 
   @Get()
   @ApiOperation({ summary: 'Inventory List' })
