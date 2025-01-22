@@ -1,5 +1,31 @@
 export const getModulePipeline = (moduleName: string): any[] => {
   const pipelines: Record<string, any[]> = {
+    Inventory: [
+      {
+        $lookup: {
+          from: 'product',
+          localField: 'sku',
+          foreignField: 'sku',
+          as: 'sku',
+        },
+      },
+      {
+        $unwind: {
+          path: '$sku',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $project: {
+          dtCode: 1,
+          quantity: 1,
+          'sku.sku': 1,
+          'sku.name': 1,
+          'sku.price': 1,
+          isUnlimited: 1,
+        },
+      },
+    ],
     Tax: [
       {
         $lookup: {
@@ -53,7 +79,6 @@ export const getModulePipeline = (moduleName: string): any[] => {
           'sku.name': 1,
           'sku.price': 1,
           pricegroup: 1,
-          _id: 0,
         },
       },
     ],

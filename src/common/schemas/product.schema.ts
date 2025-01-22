@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
+import { Category } from './category.schema';
 
 export type ProductDocument = HydratedDocument<Product>;
 
@@ -23,11 +24,8 @@ export class Product {
   @Prop({ required: false })
   brandImage: string;
 
-  @Prop({ required: false })
-  categoryName: string;
-
-  @Prop({ required: false })
-  categoryId: number;
+  @Prop({ type: [{ id: Number, name: String }] })
+  category: Category[];
 
   @Prop({ required: false })
   distributorCode: number;
@@ -42,7 +40,13 @@ export class Product {
   price: number;
 
   @Prop({ required: false })
+  specialPrice: number;
+
+  @Prop({ required: false })
   isReturnable: number;
+
+  @Prop({ required: false })
+  stock: number;
 }
 
 export enum StockStatus {

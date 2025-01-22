@@ -1,6 +1,8 @@
 // product.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import { Expose } from 'class-transformer';
+import { Expose, Type } from 'class-transformer';
+import { ValidateNested } from 'class-validator';
+import { CategoryDto } from 'src/category/dto/category.dto';
 
 export class ProductDto {
   @ApiProperty()
@@ -33,11 +35,9 @@ export class ProductDto {
 
   @ApiProperty()
   @Expose()
-  categoryName: string;
-
-  @ApiProperty()
-  @Expose()
-  categoryId: number;
+  @ValidateNested({ each: true })
+  @Type(() => CategoryDto)
+  category: CategoryDto[];
 
   @ApiProperty()
   @Expose()
@@ -57,9 +57,17 @@ export class ProductDto {
 
   @ApiProperty()
   @Expose()
+  specialPrice: number;
+
+  @ApiProperty()
+  @Expose()
   isReturnable: number;
 
   @ApiProperty()
   @Expose()
   quantityAndStockStatus: number;
+
+  @ApiProperty()
+  @Expose()
+  stock: number;
 }
