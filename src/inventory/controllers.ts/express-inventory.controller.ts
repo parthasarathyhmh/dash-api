@@ -11,7 +11,7 @@ export class ExpressInventoryController {
   constructor(private readonly inventoryService: ExpressInventoryService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Inventory List' })
+  @ApiOperation({ summary: 'Express Inventory List' })
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,

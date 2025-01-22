@@ -11,7 +11,7 @@ export class NormalInventoryController {
   constructor(private readonly inventoryService: NormalInventoryService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Inventory List' })
+  @ApiOperation({ summary: 'Normal Inventory List' })
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,

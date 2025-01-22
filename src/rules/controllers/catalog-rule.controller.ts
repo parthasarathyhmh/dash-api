@@ -5,7 +5,7 @@ import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
 import { CatalogService } from '../services/catalog-rule.service';
 
-@ApiTags('Catalog Rules')
+@ApiTags('Rules')
 @Controller('rules/catalog')
 export class CatalogController {
   constructor(private readonly catalogService: CatalogService) {}
