@@ -16,6 +16,7 @@ import { PricesModule } from './prices/prices.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { RoutingModule } from './routing/routing.module';
 import { TaxesModule } from './taxes/taxes.module';
+import { TerritoryModule } from './territory/territory.module';
 
 @Module({
   imports: [
@@ -58,6 +59,8 @@ import { TaxesModule } from './taxes/taxes.module';
     RoutingModule,
 
     TaxesModule,
+
+    TerritoryModule,
   ],
 })
 export class AppModule {}
