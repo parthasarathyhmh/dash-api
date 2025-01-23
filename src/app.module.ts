@@ -7,16 +7,19 @@ import { AuthModule } from './auth/auth.module';
 
 import { CategoryModule } from './category/category.module';
 import { CustomerModule } from './customer/customer.module';
+import { InventoryModule } from './inventory/inventory.module';
 import { OrdersModule } from './orders/orders.module';
+import { PricesModule } from './prices/prices.module';
 import { ProductsModule } from './products/products.module';
 import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
-import { RulesModule } from './rules/rules.module';
-import { PricesModule } from './prices/prices.module';
-import { InventoryModule } from './inventory/inventory.module';
 import { RoutingModule } from './routing/routing.module';
+import { RulesModule } from './rules/rules.module';
 import { TaxesModule } from './taxes/taxes.module';
 import { TerritoryModule } from './territory/territory.module';
+import { PagesModule } from './cms/pages/pages.module';
+import { BannersModule } from './cms/banners/banners.module';
+import { FooterModule } from './cms/footer/footer.module';
 
 @Module({
   imports: [
@@ -61,6 +64,12 @@ import { TerritoryModule } from './territory/territory.module';
     TaxesModule,
 
     TerritoryModule,
+
+    PagesModule,
+
+    BannersModule,
+
+    FooterModule,
   ],
 })
 export class AppModule {}
