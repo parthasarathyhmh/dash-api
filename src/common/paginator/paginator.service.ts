@@ -87,13 +87,28 @@ export class PaginationService {
     const schemaPaths = model.schema.paths;
 
     for (const [key, value] of Object.entries(search)) {
-      if (value !== undefined && value !== null && value !== '') {
-        const schemaType = schemaPaths[key]; // Get field type from schema
-        if (schemaType && schemaType.instance === 'String') {
-          // Apply regex only for string fields
+      if (!value) continue; // Skip undefined, null, or empty values
+
+      if (key.includes('.')) {
+        // Handle nested fields (e.g., sku.name)
+        const [parentField, childField] = key.split('.');
+        const schemaType = schemaPaths[parentField];
+
+        if (schemaType) {
+          // Check if the parent field is an object or array (nested structure)
+          searchConditions.push({
+            [`${parentField}.${childField}`]: { $regex: value, $options: 'i' },
+          });
+        } else {
+          throw new Error(`Unsupported nested field: ${key}`);
+        }
+      } else {
+        // Handle top-level fields
+        const schemaType = schemaPaths[key];
+
+        if (schemaType?.instance === 'String') {
           searchConditions.push({ [key]: { $regex: value, $options: 'i' } });
-        } else if (schemaType && schemaType.instance === 'Number') {
-          // Perform exact match for numeric fields
+        } else if (schemaType?.instance === 'Number') {
           searchConditions.push({ [key]: Number(value) });
         } else {
           throw new Error(`Unsupported field type for search: ${key}`);
