@@ -2,7 +2,7 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
-import { OrderDto } from './dto/order.dto';
+import { Order } from 'src/common/schemas/orders.shema';
 import { OrdersService } from './orders.service';
 
 @ApiTags('Orders')
@@ -15,13 +15,13 @@ export class OrdersController {
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,
-  ): Promise<Paginated<OrderDto>> {
+  ): Promise<Paginated<Order>> {
     const { page, limit } = query;
     return this.ordersService.findAll(page, limit, filter);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Promise<OrderDto> {
+  findOne(@Param('id') id: string): Promise<Order> {
     return this.ordersService.findOne(id);
   }
 }
