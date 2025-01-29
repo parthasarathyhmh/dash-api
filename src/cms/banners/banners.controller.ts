@@ -15,7 +15,7 @@ import { BannerService } from './banners.service';
 import { CreateBannerDto } from './dto/create-banner.dto';
 import { Banner } from './schema/banner.schema';
 
-@ApiTags('Banners')
+@ApiTags('CMS/Banners')
 @Controller('cms/banners')
 export class BannerController {
   constructor(private readonly bannerService: BannerService) {}
@@ -27,7 +27,7 @@ export class BannerController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Customer List' })
+  @ApiOperation({ summary: 'Banner List' })
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,

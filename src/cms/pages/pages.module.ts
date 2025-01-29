@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
-import { PagesController } from './pages.controller';
-import { PagesService } from './pages.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { PaginationService } from 'src/common/paginator/paginator.service';
+import { PageController } from './pages.controller';
+import { PageService } from './pages.service';
+import { PageSchema } from './schema/page.schema';
 
 @Module({
-  providers: [PagesService],
-  controllers: [PagesController],
+  imports: [MongooseModule.forFeature([{ name: 'Page', schema: PageSchema }])],
+  providers: [PageService, PaginationService],
+  controllers: [PageController],
 })
 export class PagesModule {}

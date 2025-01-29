@@ -1,4 +1,57 @@
-import { Controller } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
+import { CreatePageDto } from './dto/create-page.dto';
+import { UpdatePageDto } from './dto/update-page.dto';
+import { PageService } from './pages.service';
+import { Page } from './schema/page.schema';
 
+@ApiTags('CMS/Pages')
 @Controller('pages')
-export class PagesController {}
+export class PageController {
+  constructor(private readonly pageService: PageService) {}
+
+  @Post()
+  @ApiOperation({ summary: 'Create a new Page' })
+  async create(@Body() createPageDto: CreatePageDto) {
+    return this.pageService.create(createPageDto);
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'Page List' })
+  async findAll(
+    @Query() query: PageDto,
+    @Query(new FilterPipe()) filter: FilterDto,
+  ): Promise<Paginated<Page>> {
+    const { page, limit } = query;
+    return this.pageService.findAll(page, limit, filter);
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get a Page by ID' })
+  async findOne(@Param('id') id: string) {
+    return this.pageService.findOne(id);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Update a Page by ID' })
+  async update(@Param('id') id: string, @Body() updatePageDto: UpdatePageDto) {
+    return this.pageService.update(id, updatePageDto);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Delete a Page by ID' })
+  async delete(@Param('id') id: string) {
+    return this.pageService.delete(id);
+  }
+}
