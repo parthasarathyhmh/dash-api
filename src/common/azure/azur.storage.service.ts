@@ -5,7 +5,7 @@ import { Readable } from 'stream';
 @Injectable()
 export class AzureStorageService {
   private readonly blobServiceClient: BlobServiceClient;
-  private readonly containerName = 'hsf-stage/autria/bannerImage';
+  private readonly containerName = 'hsf-stage/austria/bannerImage';
 
   constructor() {
     this.blobServiceClient = new BlobServiceClient(
