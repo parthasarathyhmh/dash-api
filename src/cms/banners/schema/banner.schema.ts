@@ -54,7 +54,7 @@ export class Banner {
   bannerText: string;
 
   @Prop()
-  isActive: boolean;
+  isActive: number;
 
   @Prop()
   bannerMobileImage: string;

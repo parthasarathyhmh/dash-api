@@ -63,5 +63,5 @@ export class CreateBannerDto {
 
   @ApiProperty()
   @IsNotEmpty()
-  isActive: boolean;
+  isActive: number;
 }
