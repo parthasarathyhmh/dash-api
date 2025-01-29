@@ -17,11 +17,11 @@ export class CreateBannerDto {
   bannerType: BannerType;
 
   @ApiProperty()
-  @IsNotEmpty()
+  @IsOptional()
   videoUrl: string;
 
   @ApiProperty()
-  @IsNotEmpty()
+  @IsOptional()
   videoTitle: string;
 
   @ApiProperty()
@@ -29,19 +29,19 @@ export class CreateBannerDto {
   bannerImage: string;
 
   @ApiProperty()
-  @IsNotEmpty()
-  bannerImageUrl: string;
+  @IsOptional()
+  bannerImageUrl: string; // Stores Azure image URL after upload
 
   @ApiProperty()
-  @IsNotEmpty()
+  @IsOptional()
   ctaTitle: string;
 
   @ApiProperty()
-  @IsNotEmpty()
+  @IsOptional()
   ctaUrl: string;
 
   @ApiProperty()
-  @IsNotEmpty()
+  @IsOptional()
   bannerName: string;
 
   @ApiProperty()

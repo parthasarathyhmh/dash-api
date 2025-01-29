@@ -6,6 +6,9 @@ import configuration from './app.config';
 import { AuthModule } from './auth/auth.module';
 
 import { CategoryModule } from './category/category.module';
+import { BannersModule } from './cms/banners/banners.module';
+import { FooterModule } from './cms/footer/footer.module';
+import { PagesModule } from './cms/pages/pages.module';
 import { CustomerModule } from './customer/customer.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { OrdersModule } from './orders/orders.module';
@@ -17,9 +20,6 @@ import { RoutingModule } from './routing/routing.module';
 import { RulesModule } from './rules/rules.module';
 import { TaxesModule } from './taxes/taxes.module';
 import { TerritoryModule } from './territory/territory.module';
-import { PagesModule } from './cms/pages/pages.module';
-import { BannersModule } from './cms/banners/banners.module';
-import { FooterModule } from './cms/footer/footer.module';
 
 @Module({
   imports: [

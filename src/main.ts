@@ -1,4 +1,5 @@
 import FastifyHelmet from '@fastify/helmet';
+import FastifyMultipart from '@fastify/multipart';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import {
@@ -18,6 +19,8 @@ async function bootstrap() {
   if (process.env.NODE_ENV === 'production') {
     await app.register(FastifyHelmet as any);
   }
+
+  await app.register(FastifyMultipart);
 
   const options = new DocumentBuilder()
     .setTitle('Austria DASH APIs')
