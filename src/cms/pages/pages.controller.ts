@@ -12,7 +12,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreatePageDto } from './dto/create-page.dto';
-import { UpdatePageDto } from './dto/update-page.dto';
+import { UpdatePageDto, UpdatePageResponseDto } from './dto/update-page.dto';
 import { PageService } from './pages.service';
 import { Page } from './schema/page.schema';
 
@@ -48,7 +48,7 @@ export class PageController {
   async update(
     @Param('id') id: string,
     @Body() updatePageDto: UpdatePageDto,
-  ): Promise<Page> {
+  ): Promise<UpdatePageResponseDto> {
     return this.pageService.update(id, updatePageDto);
   }
 

@@ -64,12 +64,6 @@ export class Page {
 
   @Prop({ default: false })
   isActive: boolean;
-
-  @Prop({ default: new Date() })
-  createdAt: Date;
-
-  @Prop({ default: new Date() })
-  updatedAt: Date;
 }
 
 export const PageSchema = SchemaFactory.createForClass(Page);

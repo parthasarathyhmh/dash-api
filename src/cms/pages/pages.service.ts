@@ -4,7 +4,7 @@ import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { CreatePageDto } from './dto/create-page.dto';
-import { UpdatePageDto } from './dto/update-page.dto';
+import { UpdatePageDto, UpdatePageResponseDto } from './dto/update-page.dto';
 import { Page, PageDocument } from './schema/page.schema';
 
 @Injectable()
@@ -40,8 +40,10 @@ export class PageService {
     return page;
   }
 
-  async update(id: string, updatePageDto: UpdatePageDto): Promise<Page> {
-    // check if the new ID already exists in another record
+  async update(
+    id: string,
+    updatePageDto: UpdatePageDto,
+  ): Promise<UpdatePageResponseDto> {
     const idExists = await this.pageModel
       .findOne({ id: updatePageDto.id, _id: { $ne: id } })
       .exec();
@@ -50,13 +52,14 @@ export class PageService {
         `Page with ID '${updatePageDto.id}' already exists.`,
       );
     }
-    // update
+
     const updatedPage = await this.pageModel
       .findByIdAndUpdate(id, updatePageDto, { new: true })
       .exec();
     if (!updatedPage)
       throw new NotFoundException(`Page with ID ${id} not found`);
-    return updatedPage;
+
+    return { message: `Page updated successfully`, updatedPage };
   }
 
   async delete(id: string) {
