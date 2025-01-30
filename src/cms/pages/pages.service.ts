@@ -41,6 +41,16 @@ export class PageService {
   }
 
   async update(id: string, updatePageDto: UpdatePageDto): Promise<Page> {
+    // check if the new ID already exists in another record
+    const idExists = await this.pageModel
+      .findOne({ id: updatePageDto.id, _id: { $ne: id } })
+      .exec();
+    if (idExists) {
+      throw new NotFoundException(
+        `Page with ID '${updatePageDto.id}' already exists.`,
+      );
+    }
+    // update
     const updatedPage = await this.pageModel
       .findByIdAndUpdate(id, updatePageDto, { new: true })
       .exec();
