@@ -5,7 +5,7 @@ export type PricegroupsDocument = HydratedDocument<Pricegroups>;
 
 @Schema()
 export class Pricegroups {
-  @Prop({ index: true })
+  @Prop()
   price_group: string;
 
   @Prop({ type: [String] })
