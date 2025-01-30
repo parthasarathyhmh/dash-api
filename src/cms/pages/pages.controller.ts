@@ -17,13 +17,13 @@ import { PageService } from './pages.service';
 import { Page } from './schema/page.schema';
 
 @ApiTags('CMS/Pages')
-@Controller('pages')
+@Controller('cms/pages')
 export class PageController {
   constructor(private readonly pageService: PageService) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a new Page' })
-  async create(@Body() createPageDto: CreatePageDto) {
+  async create(@Body() createPageDto: CreatePageDto): Promise<Page> {
     return this.pageService.create(createPageDto);
   }
 
@@ -39,13 +39,16 @@ export class PageController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a Page by ID' })
-  async findOne(@Param('id') id: string) {
+  async findOne(@Param('id') id: string): Promise<Page> {
     return this.pageService.findOne(id);
   }
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update a Page by ID' })
-  async update(@Param('id') id: string, @Body() updatePageDto: UpdatePageDto) {
+  async update(
+    @Param('id') id: string,
+    @Body() updatePageDto: UpdatePageDto,
+  ): Promise<Page> {
     return this.pageService.update(id, updatePageDto);
   }
 

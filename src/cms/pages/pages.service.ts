@@ -14,7 +14,14 @@ export class PageService {
     private readonly paginationService: PaginationService,
   ) {}
 
-  async create(createPageDto: CreatePageDto) {
+  async create(createPageDto: CreatePageDto): Promise<Page> {
+    const existingPage = await this.pageModel
+      .findOne({ id: createPageDto.id })
+      .exec();
+    if (existingPage)
+      throw new NotFoundException(
+        `Page with ID '${createPageDto.id}' already exist`,
+      );
     const page = new this.pageModel(createPageDto);
     return page.save();
   }
@@ -27,13 +34,13 @@ export class PageService {
     return this.paginationService.paginate(this.pageModel, page, limit, filter);
   }
 
-  async findOne(id: string) {
+  async findOne(id: string): Promise<Page> {
     const page = await this.pageModel.findById(id).exec();
     if (!page) throw new NotFoundException(`Page with ID ${id} not found`);
     return page;
   }
 
-  async update(id: string, updatePageDto: UpdatePageDto) {
+  async update(id: string, updatePageDto: UpdatePageDto): Promise<Page> {
     const updatedPage = await this.pageModel
       .findByIdAndUpdate(id, updatePageDto, { new: true })
       .exec();

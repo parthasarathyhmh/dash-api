@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
+  IsNotEmpty,
   IsOptional,
   IsString,
   ValidateNested,
@@ -73,10 +74,12 @@ class ContentBlockDto {
 
 export class CreatePageDto {
   @ApiProperty()
+  @IsNotEmpty()
   @IsString()
   id: string;
 
   @ApiProperty()
+  @IsNotEmpty()
   @IsString()
   name: string;
 
@@ -92,14 +95,12 @@ export class CreatePageDto {
   @IsOptional()
   meta?: MetaDto;
 
-  @ApiProperty({ type: [ContentBlockDto] })
-  @ValidateNested({ each: true })
-  @Type(() => ContentBlockDto)
+  @ApiProperty()
   @IsOptional()
-  contentBlocks?: ContentBlockDto[];
+  contentBlocks?: Record<string, ContentBlockDto>;
 
   @ApiProperty()
   @IsBoolean()
-  @IsOptional()
+  @IsNotEmpty()
   isActive?: boolean;
 }

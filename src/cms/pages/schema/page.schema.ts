@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Schema as MongooseSchema } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 
 export type PageDocument = HydratedDocument<Page>;
 
@@ -32,22 +32,19 @@ class Header {
 
   @Prop({ required: false })
   style?: string;
-
-  @Prop({ required: false })
-  codeSnippet?: string;
 }
 
 class ContentBlock {
   @Prop({ required: true })
   type: string;
 
-  @Prop({ type: MongooseSchema.Types.Mixed, required: true })
+  @Prop({ type: Object, required: true })
   data: Record<string, any>;
 }
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, versionKey: false })
 export class Page {
-  @Prop({ required: true })
+  @Prop({ required: true, unique: true })
   id: string;
 
   @Prop({ required: true })
@@ -56,11 +53,14 @@ export class Page {
   @Prop({ type: Header, required: false })
   header?: Header;
 
+  @Prop({ required: false })
+  customHeaderScript?: string;
+
   @Prop({ type: Meta, required: false })
   meta?: Meta;
 
-  @Prop({ type: [ContentBlock], required: false })
-  contentBlocks?: ContentBlock[];
+  @Prop({ type: Object, required: false })
+  contentBlocks?: Record<string, ContentBlock>;
 
   @Prop({ default: false })
   isActive: boolean;
