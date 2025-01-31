@@ -57,9 +57,8 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const { email, password, recaptchaToken } = loginDto;
     // Verify the reCAPTCHA token
-    const isRecaptchaValid = await this.recaptchaService.verifyToken(
-      recaptchaToken,
-    );
+    const isRecaptchaValid =
+      await this.recaptchaService.verifyToken(recaptchaToken);
     if (!isRecaptchaValid) {
       throw new UnauthorizedException('reCAPTCHA validation failed');
     }
@@ -85,7 +84,7 @@ export class AuthService {
   }
 
   async signup(signupDto: SignupDto): Promise<SignupResponseDto> {
-    const { name, email, password, roles, status } = signupDto;
+    const { name, email, password, roles, isActive } = signupDto;
 
     const existingAdmin = await this.adminModel.findOne({ email });
     if (existingAdmin) {
@@ -119,7 +118,7 @@ export class AuthService {
       email,
       password: hashedPassword,
       roles: roleIds,
-      status,
+      isActive,
       password_updatedAt: currentTimeInMs,
     });
 

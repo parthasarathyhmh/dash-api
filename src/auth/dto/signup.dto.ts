@@ -42,7 +42,7 @@ export class SignupDto {
     type: Boolean,
   })
   @IsNotEmpty()
-  status: boolean;
+  isActive: boolean;
 }
 
 export class SignupResponseDto {

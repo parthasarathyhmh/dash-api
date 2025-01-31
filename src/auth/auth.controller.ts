@@ -70,7 +70,7 @@ export class AuthController {
     return this.authService.signup(signupDto);
   }
 
-  @Get('admins')
+  @Get('profiles')
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,
@@ -79,7 +79,7 @@ export class AuthController {
     return this.authService.findAll(page, limit, filter);
   }
 
-  @Patch('admin/:id')
+  @Patch('profile/:id')
   @ApiOperation({ summary: 'Update User' })
   @ApiResponse({ status: 200, description: 'User updated successfully' })
   @ApiResponse({ status: 400, description: 'Invalid request data' })
