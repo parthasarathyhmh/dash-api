@@ -1,76 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import {
-  IsBoolean,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  ValidateNested,
-} from 'class-validator';
-
-class MetaDto {
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  title?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  description?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  keywords?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  robots?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  charset?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  viewport?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  formatDetection?: string;
-}
-
-class HeaderDto {
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  script?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  style?: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsOptional()
-  codeSnippet?: string;
-}
-
-class ContentBlockDto {
-  @ApiProperty()
-  @IsString()
-  type: string;
-
-  @ApiProperty()
-  @IsOptional()
-  data: Record<string, any>;
-}
+import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreatePageDto {
   @ApiProperty()
@@ -83,24 +12,24 @@ export class CreatePageDto {
   @IsString()
   name: string;
 
-  @ApiProperty({ type: HeaderDto })
-  @ValidateNested()
-  @Type(() => HeaderDto)
+  @ApiProperty({ type: Object, required: false })
   @IsOptional()
-  header?: HeaderDto;
+  header?: Record<string, any>;
 
-  @ApiProperty({ type: MetaDto })
-  @ValidateNested()
-  @Type(() => MetaDto)
+  @ApiProperty({ type: Object, required: false })
   @IsOptional()
-  meta?: MetaDto;
+  headerCodeSnippet?: Record<string, any>;
 
-  @ApiProperty()
+  @ApiProperty({ type: Object, required: false })
   @IsOptional()
-  contentBlocks?: Record<string, ContentBlockDto>;
+  meta?: Record<string, any>;
+
+  @ApiProperty({ type: Object, required: false })
+  @IsOptional()
+  contentBlocks?: Record<string, any>;
 
   @ApiProperty()
   @IsBoolean()
   @IsNotEmpty()
-  isActive?: boolean;
+  isActive: boolean;
 }
