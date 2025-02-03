@@ -1,12 +1,10 @@
 import {
   BadRequestException,
-  HttpException,
-  HttpStatus,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import mongoose, { Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { AuthService } from 'src/auth/auth.service';
 import { Admin, AdminDocument } from 'src/auth/schemas/admin.schema';
 import { FilterDto } from 'src/common/dtos/pagination-dto';
@@ -15,7 +13,6 @@ import { CONFIG } from 'src/utils/constants';
 import { Modules, ModulesDocument } from '../modules/schemas/modules.schema';
 import { RolesCreateDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
-import { RoleRepository } from './roles.respository';
 import { Role, RolesDocument } from './schemas/roles.schema';
 
 @Injectable()
@@ -24,7 +21,6 @@ export class RolesService {
     @InjectModel(Admin.name)
     private readonly adminModel: Model<AdminDocument>,
     private readonly authService: AuthService,
-    private readonly genericrepository: RoleRepository,
     @InjectModel(Modules.name)
     private readonly modulesModel: Model<ModulesDocument>,
     @InjectModel(Role.name)
@@ -33,62 +29,25 @@ export class RolesService {
   ) {}
 
   async create(request: RolesCreateDto): Promise<any> {
-    try {
-      const existingRole = await this.rolesModel
-        .findOne({ roleName: request.roleName })
-        .exec();
+    const existingRole = await this.rolesModel
+      .findOne({ roleName: request.roleName })
+      .exec();
 
-      if (existingRole) {
-        throw new BadRequestException({
-          message: `Role name "${request.roleName}" already exists.`,
-        });
-      }
-      // Fetch all modules from the database
-      const modulesFromDb = await this.modulesModel.find();
-      const moduleMap = new Map<string, number>();
-
-      // Map module names to their IDs for quick lookup
-      for (const module of modulesFromDb) {
-        moduleMap.set(module.moduleName, module.id);
-      }
-      const actionNames = {
-        CREATE: CONFIG.ACTIONS.CREATE,
-        READ: CONFIG.ACTIONS.READ,
-        UPDATE: CONFIG.ACTIONS.UPDATE,
-        DELETE: CONFIG.ACTIONS.DELETE,
-        MANAGE: CONFIG.ACTIONS.MANAGE,
-      };
-
-      const loadedArray = [];
-      for (const permission of request.permissions) {
-        if (!moduleMap.has(permission.moduleName)) {
-          throw new Error(`Module ${permission.moduleName} does not exist`);
-        }
-
-        for (const action of permission.actions) {
-          loadedArray.push(
-            `${actionNames[action]}_${moduleMap.get(permission.moduleName)}`,
-          );
-        }
-      }
-      const createPayload = {
-        roleName: request.roleName,
-        permissions: loadedArray,
-      };
-      await this.genericrepository.create(createPayload as any);
-      return {
-        successed: true,
-        message: 'Roles created successfully!',
-      };
-    } catch (error) {
-      throw new HttpException(
-        {
-          message: error.message || 'Internal server error',
-          status: 'fail',
-        },
-        HttpStatus.BAD_REQUEST,
-      );
+    if (existingRole) {
+      throw new BadRequestException({
+        message: `Role name "${request.roleName}" already exists.`,
+      });
     }
+    const loadedPermissions = await this.processPermissions(
+      request.permissions,
+    );
+    const createPayload = {
+      roleName: request.roleName,
+      permissions: loadedPermissions,
+    };
+
+    const newRole = new this.rolesModel(createPayload);
+    return newRole.save();
   }
 
   async findAll(page = 1, limit = 15, filter: FilterDto) {
@@ -101,120 +60,53 @@ export class RolesService {
   }
 
   async update(id: string, request: UpdateRoleDto): Promise<any> {
-    try {
-      // Fetch all modules from the database
-      const modulesFromDb = await this.modulesModel.find();
-      const moduleMap = new Map<string, number>();
+    const existingRole = await this.rolesModel
+      .findOne({ roleName: request.roleName, _id: { $ne: id } })
+      .exec();
 
-      // Map module names to their IDs for quick lookup
-      for (const module of modulesFromDb) {
-        moduleMap.set(module.moduleName, module.id);
-      }
-      const actionNames = {
-        CREATE: CONFIG.ACTIONS.CREATE,
-        READ: CONFIG.ACTIONS.READ,
-        UPDATE: CONFIG.ACTIONS.UPDATE,
-        DELETE: CONFIG.ACTIONS.DELETE,
-        MANAGE: CONFIG.ACTIONS.MANAGE,
-      };
-
-      const loadedArray = [];
-      for (const permission of request.permissions) {
-        if (!moduleMap.has(permission.moduleName)) {
-          throw new Error(`Module ${permission.moduleName} does not exist`);
-        }
-
-        for (const action of permission.actions) {
-          loadedArray.push(
-            `${actionNames[action]}_${moduleMap.get(permission.moduleName)}`,
-          );
-        }
-      }
-      const updatePayload = {
-        roleName: request.roleName,
-        permissions: loadedArray,
-      };
-      const update = await this.genericrepository.update(id, updatePayload);
-      if (!update) {
-        throw new HttpException(
-          {
-            message: 'Record not found.',
-            status: 'fail',
-          },
-          HttpStatus.BAD_REQUEST,
-        );
-      }
-      return {
-        successed: true,
-        message: 'Roles update successfully!',
-      };
-    } catch (error) {
-      // Custom error handling logic
-      if (error instanceof HttpException) {
-        // Handle HttpException here or re-throw it
-        throw error;
-      } else {
-        // You can throw your custom error here if needed
-        throw new HttpException(
-          {
-            message: 'Internal server error!!!',
-            stack: error.stack,
-            name: error.name,
-            status: 'fail',
-            err: error.message,
-          },
-          HttpStatus.INTERNAL_SERVER_ERROR,
-        );
-      }
+    if (existingRole) {
+      throw new BadRequestException({
+        message: `Role name "${request.roleName}" already exists.`,
+      });
     }
+
+    const loadedPermissions = await this.processPermissions(
+      request.permissions,
+    );
+    const updatePayload = {
+      roleName: request.roleName,
+      permissions: loadedPermissions,
+    };
+    const update = await this.rolesModel.findByIdAndUpdate(id, updatePayload, {
+      new: true,
+    });
+    if (!update) {
+      throw new NotFoundException(`Role not found`);
+    }
+
+    return {
+      message: 'Roles update successfully!',
+      update,
+    };
   }
 
   async delete(id: string): Promise<any> {
-    try {
-      const canDeleteRole = await this.authService.findAdminByRoleId(id);
+    const canDeleteRole = await this.authService.findAdminByRoleId(id);
 
-      if (!canDeleteRole) {
-        throw new HttpException(
-          {
-            message: 'Role is associated with Admin/s.',
-            status: 'fail',
-          },
-          HttpStatus.BAD_REQUEST,
-        );
-      }
-      const mydata = await this.genericrepository.delete(
-        new mongoose.Types.ObjectId(id),
-      );
-      if (mydata) {
-        return {
-          successed: true,
-          message: 'Role delete successfully!',
-        };
-      } else {
-        throw new HttpException(
-          {
-            message: 'Record not found',
-            status: 'fail',
-          },
-          HttpStatus.BAD_REQUEST,
-        );
-      }
-    } catch (error) {
-      if (error instanceof NotFoundException) {
-        throw error;
-      } else {
-        throw new BadRequestException({
-          message: error.message || 'Failed to delete the role.',
-        });
-      }
+    if (!canDeleteRole) {
+      throw new NotFoundException(`Role is associated with Admin/s.`);
     }
-  }
 
-  // async findRoleByPermissionName(permissionName: string) {
-  //   const rolesUsingPermission =
-  //     await this.genericrepository.findRoleByPermissionId(permissionName);
-  //   return rolesUsingPermission[0] ? false : true;
-  // }
+    const role = await this.rolesModel.findByIdAndDelete(id).exec();
+    if (!role) {
+      throw new NotFoundException(`Role with ID '${id}' not found.`);
+    }
+
+    return {
+      success: true,
+      message: `Role deleted successfully!`,
+    };
+  }
 
   async getProfile(userData: any) {
     const adminData = await this.adminModel
@@ -227,5 +119,43 @@ export class RolesService {
     return {
       userData: adminData,
     };
+  }
+
+  private async processPermissions(
+    permissions: any[],
+  ): Promise<Record<string, string[]>> {
+    const loadedPermissions: Record<string, string[]> = {};
+
+    const actionNames = {
+      CREATE: CONFIG.ACTIONS.CREATE,
+      READ: CONFIG.ACTIONS.READ,
+      UPDATE: CONFIG.ACTIONS.UPDATE,
+      DELETE: CONFIG.ACTIONS.DELETE,
+      MANAGE: CONFIG.ACTIONS.MANAGE,
+    };
+
+    for (const permission of permissions) {
+      const module = await this.modulesModel
+        .findOne({ moduleName: permission.moduleName })
+        .exec();
+
+      if (!module) {
+        throw new BadRequestException(
+          `Module "${permission.moduleName}" not found.`,
+        );
+      }
+
+      const actions = permission.actions.map((actionName: string) => {
+        const action = actionNames[actionName];
+        if (!action) {
+          throw new BadRequestException(`Invalid action: ${actionName}`);
+        }
+        return action;
+      });
+
+      loadedPermissions[module.id] = actions;
+    }
+
+    return loadedPermissions;
   }
 }

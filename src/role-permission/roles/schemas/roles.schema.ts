@@ -13,9 +13,9 @@ export class Role {
 
   @Prop({
     required: true,
-    type: [String],
+    type: Object,
   })
-  permissions: string[];
+  permissions: Record<string, string[]>;
 }
 
 export const RoleSchema = SchemaFactory.createForClass(Role);

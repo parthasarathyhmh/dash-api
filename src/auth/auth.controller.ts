@@ -6,10 +6,8 @@ import {
   Patch,
   Post,
   Query,
-  Req,
 } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { FastifyRequest } from 'fastify';
 import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { AuthService } from './auth.service';
@@ -86,67 +84,4 @@ export class AuthController {
   async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return await this.authService.update(id, updateUserDto);
   }
-
-  @Get('profile')
-  //@UseGuards(AuthGuard)
-  async getProfile(@Req() request: FastifyRequest) {
-    return this.authService.getProfile(request.user);
-  }
-
-  // @Get('/getcurrentuserrolename/:id')
-  // @UseGuards(AuthGuard)
-  // getCurrentUserRoleName(@Param('id') id: string) {
-  //   return this.authService.getCurrentUserRoleName(id);
-  // }
-
-  // @Post('forget-password')
-  // @ApiOperation({ summary: 'Forget password' })
-  // @ApiBody({ type: ForgetPasswordDto })
-  // @ApiResponse({
-  //   status: 201,
-  //   description: 'Created',
-  //   schema: {
-  //     properties: {
-  //       message: {
-  //         type: 'string',
-  //         example: 'Password reset link sent',
-  //       },
-  //     },
-  //   },
-  // })
-  // @ApiResponse({
-  //   status: 403,
-  //   description: 'Forbidden',
-  // })
-  // async forgetPassword(@Body() forgetPasswordDto: ForgetPasswordDto) {
-  //   return await this.authService.forgetPassword(forgetPasswordDto);
-  // }
-
-  // @Post('reset-password')
-  // @ApiOperation({ summary: 'Reset password' })
-  // @ApiBody({ type: ResetPasswordDto })
-  // @ApiResponse({
-  //   status: 201,
-  //   description: 'Created',
-  //   schema: {
-  //     properties: {
-  //       message: { type: 'string', example: 'Password updated successfully' },
-  //     },
-  //   },
-  // })
-  // @ApiResponse({
-  //   status: 401,
-  //   description: 'Unauthorized',
-  // })
-  // @ApiResponse({
-  //   status: 400,
-  //   description: 'Bad Request',
-  // })
-  // @ApiResponse({
-  //   status: 403,
-  //   description: 'Forbidden',
-  // })
-  // async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
-  //   return await this.authService.resetPassword(resetPasswordDto);
-  // }
 }
