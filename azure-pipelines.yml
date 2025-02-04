@@ -1,4 +1,4 @@
-name: Azure ACR CI/CD
+name: Austria Dashboard API Pipeline
 
 trigger:
   branches:
@@ -16,5 +16,5 @@ jobs:
         inputs:
           command: buildAndPush
           containerRegistry: HeadlessStoreFront
-          repository: admin-backend
+          repository: austria-dashapi
           tags: stage
