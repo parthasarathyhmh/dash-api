@@ -1,6 +1,6 @@
 import { SetMetadata, UseGuards, applyDecorators } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
-import { CONFIG } from 'src/utils/constants';
+import { CONFIG } from 'src/config/constants';
 
 /**
  * Custom decorator to set permissions metadata for route handlers.

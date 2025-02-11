@@ -15,20 +15,19 @@ import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { RolesCreateDto } from './dto/create-role.dto';
 import { RolesService } from './roles.service';
+import { Role } from './schemas/roles.schema';
 
 @ApiTags('Roles')
 @Controller('roles')
 export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 
-  //@UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
   @Post('')
-  create(@Body() rolesCreateDto: RolesCreateDto) {
+  create(@Body() rolesCreateDto: RolesCreateDto): Promise<Role> {
     return this.rolesService.create(rolesCreateDto);
   }
 
-  // @UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
   @Get()
   async findAll(

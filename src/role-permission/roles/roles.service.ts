@@ -9,7 +9,7 @@ import { AuthService } from 'src/auth/auth.service';
 import { Admin, AdminDocument } from 'src/auth/schemas/admin.schema';
 import { FilterDto } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
-import { CONFIG } from 'src/utils/constants';
+import { CONFIG } from 'src/config/constants';
 import { Modules, ModulesDocument } from '../modules/schemas/modules.schema';
 import { RolesCreateDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
@@ -28,7 +28,7 @@ export class RolesService {
     private readonly paginationService: PaginationService,
   ) {}
 
-  async create(request: RolesCreateDto): Promise<any> {
+  async create(request: RolesCreateDto): Promise<Role> {
     const existingRole = await this.rolesModel
       .findOne({ roleName: request.roleName })
       .exec();
@@ -51,12 +51,42 @@ export class RolesService {
   }
 
   async findAll(page = 1, limit = 15, filter: FilterDto) {
-    return this.paginationService.paginate(
+    const paginatedRoles = await this.paginationService.paginate(
       this.rolesModel,
       page,
       limit,
       filter,
     );
+
+    const moduleNames = Object.fromEntries(
+      Object.entries(CONFIG.MODULES).map(([key, value]) => [value, key]),
+    );
+
+    const actionNames = Object.fromEntries(
+      Object.entries(CONFIG.ACTIONS).map(([key, value]) => [value, key]),
+    );
+
+    // Transform roles' permissions from IDs to names
+    paginatedRoles.items = paginatedRoles.items.map((role) => {
+      role.permissions = Object.entries(role.permissions).reduce(
+        (acc, [moduleId, actionIds]) => {
+          const moduleIdNumber = Number(moduleId); // Convert key back to number
+          const moduleName = moduleNames[moduleIdNumber] || 'Unknown Module';
+
+          // Convert action IDs to action names using the config mapping
+          const actionNamesMapped = actionIds.map(
+            (actionId) => actionNames[actionId] || 'Unknown Action',
+          );
+
+          acc[moduleName] = actionNamesMapped;
+          return acc;
+        },
+        {} as Record<string, string[]>,
+      );
+      return role;
+    });
+
+    return paginatedRoles;
   }
 
   async update(id: string, request: UpdateRoleDto): Promise<any> {
@@ -126,22 +156,22 @@ export class RolesService {
   ): Promise<Record<string, string[]>> {
     const loadedPermissions: Record<string, string[]> = {};
 
-    const actionNames = {
-      CREATE: CONFIG.ACTIONS.CREATE,
-      READ: CONFIG.ACTIONS.READ,
-      UPDATE: CONFIG.ACTIONS.UPDATE,
-      DELETE: CONFIG.ACTIONS.DELETE,
-      MANAGE: CONFIG.ACTIONS.MANAGE,
-    };
+    // Create action mapping dynamically from CONFIG
+    const actionNames = Object.fromEntries(
+      Object.entries(CONFIG.ACTIONS).map(([key, value]) => [key, value]),
+    );
+
+    // Create module mapping dynamically from CONFIG
+    const moduleNames = Object.fromEntries(
+      Object.entries(CONFIG.MODULES).map(([key, value]) => [key, value]),
+    );
 
     for (const permission of permissions) {
-      const module = await this.modulesModel
-        .findOne({ moduleName: permission.moduleName })
-        .exec();
+      const moduleId = moduleNames[permission.moduleName];
 
-      if (!module) {
+      if (!moduleId) {
         throw new BadRequestException(
-          `Module "${permission.moduleName}" not found.`,
+          `Module "${permission.moduleName}" not found in config.`,
         );
       }
 
@@ -153,7 +183,7 @@ export class RolesService {
         return action;
       });
 
-      loadedPermissions[module.id] = actions;
+      loadedPermissions[moduleId] = actions;
     }
 
     return loadedPermissions;

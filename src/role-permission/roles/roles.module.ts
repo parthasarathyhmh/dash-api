@@ -7,7 +7,6 @@ import { PaginationService } from 'src/common/paginator/paginator.service';
 import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
 import { Modules, ModulesSchema } from '../modules/schemas/modules.schema';
 import { RolesController } from './roles.controller';
-import { RoleRepository } from './roles.respository';
 import { RolesService } from './roles.service';
 import { Role, RoleSchema } from './schemas/roles.schema';
 
@@ -24,7 +23,6 @@ import { Role, RoleSchema } from './schemas/roles.schema';
     RolesService,
     AuthService,
     authRepository,
-    RoleRepository,
     RecaptchaService,
     PaginationService,
   ],

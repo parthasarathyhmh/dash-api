@@ -70,6 +70,6 @@ export default (): Config => {
       USER: '23',
       LAST_SYNC_DELTA: '24',
       LAST_SYNC_FULL: '25',
-    },    
+    },
   };
 };
