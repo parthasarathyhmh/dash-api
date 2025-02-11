@@ -20,9 +20,16 @@ export class ModulesService {
       }),
     );
 
+    const actionsArray = Object.entries(CONFIG.ACTIONS).map(
+      ([actionName, actionId]) => ({
+        actionId: actionId,
+        actionName: actionName,
+      }),
+    );
+
     return {
       modules: modulesArray,
-      actions: CONFIG.ACTIONS,
+      actions: actionsArray,
     };
   }
 }
