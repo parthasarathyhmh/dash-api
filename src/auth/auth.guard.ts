@@ -49,6 +49,8 @@ export class AuthGuard implements CanActivate {
         context.getHandler(),
       );
 
+      if (!requiredPermissions) return true;
+
       const userData = await this.rolesService.getProfile(authUser);
       if (
         requiredPermissions &&

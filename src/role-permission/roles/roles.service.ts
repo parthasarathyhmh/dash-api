@@ -7,9 +7,9 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { AuthService } from 'src/auth/auth.service';
 import { Admin, AdminDocument } from 'src/auth/schemas/admin.schema';
+import { CONFIG } from 'src/common/config/constants';
 import { FilterDto } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
-import { CONFIG } from 'src/config/constants';
 import { Modules, ModulesDocument } from '../modules/schemas/modules.schema';
 import { RolesCreateDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
@@ -70,8 +70,7 @@ export class RolesService {
     paginatedRoles.items = paginatedRoles.items.map((role) => {
       role.permissions = Object.entries(role.permissions).reduce(
         (acc, [moduleId, actionIds]) => {
-          const moduleIdNumber = Number(moduleId); // Convert key back to number
-          const moduleName = moduleNames[moduleIdNumber] || 'Unknown Module';
+          const moduleName = moduleNames[moduleId] || 'Unknown Module';
 
           // Convert action IDs to action names using the config mapping
           const actionNamesMapped = actionIds.map(
