@@ -51,41 +51,88 @@ export class RolesService {
   }
 
   async findAll(page = 1, limit = 15, filter: FilterDto) {
-    const paginatedRoles = await this.paginationService.paginate(
-      this.rolesModel,
-      page,
-      limit,
-      filter,
-    );
+    try {
+      const skip = (page - 1) * limit;
 
-    const moduleNames = Object.fromEntries(
-      Object.entries(CONFIG.MODULES).map(([key, value]) => [value, key]),
-    );
+      const query: any = {};
 
-    const actionNames = Object.fromEntries(
-      Object.entries(CONFIG.ACTIONS).map(([key, value]) => [value, key]),
-    );
+      if (filter.search) {
+        Object.entries(filter.search).forEach(([key, value]) => {
+          query[key] = { $regex: value, $options: 'i' };
+        });
+      }
 
-    // Transform roles' permissions from IDs to names
-    paginatedRoles.items = paginatedRoles.items.map((role) => {
-      role.permissions = Object.entries(role.permissions).reduce(
-        (acc, [moduleId, actionIds]) => {
+      // Apply exact field filters if provided
+      if (filter.filters) {
+        Object.assign(query, filter.filters);
+      }
+
+      // Fetch total count before applying pagination
+      const totalCount = await this.rolesModel.countDocuments(query);
+
+      // Fetch roles with filters & sorting
+      const roles = await this.rolesModel
+        .find(query)
+        .sort({
+          [filter.sortField || 'createdAt']:
+            filter.sortOrder === 'DESC' ? -1 : 1,
+        })
+        .skip(skip)
+        .limit(limit)
+        .exec();
+
+      const moduleNames = Object.fromEntries(
+        Object.entries(CONFIG.MODULES).map(([key, value]) => [value, key]),
+      );
+
+      const actionNames = Object.fromEntries(
+        Object.entries(CONFIG.ACTIONS).map(([key, value]) => [value, key]),
+      );
+
+      const output = [];
+
+      // Iterate over each role
+      roles.forEach((role) => {
+        const transformedPermissions = {};
+
+        // Convert permissions from module ID → module name & action IDs → action names
+        for (const [moduleId, actionIds] of Object.entries(role.permissions)) {
           const moduleName = moduleNames[moduleId] || 'Unknown Module';
-
-          // Convert action IDs to action names using the config mapping
           const actionNamesMapped = actionIds.map(
             (actionId) => actionNames[actionId] || 'Unknown Action',
           );
 
-          acc[moduleName] = actionNamesMapped;
-          return acc;
-        },
-        {} as Record<string, string[]>,
-      );
-      return role;
-    });
+          transformedPermissions[moduleName] = actionNamesMapped;
+        }
 
-    return paginatedRoles;
+        // Generate multiple entries, one per module
+        for (const [moduleName, actions] of Object.entries(
+          transformedPermissions,
+        )) {
+          output.push({
+            _id: role._id,
+            roleName: role.roleName,
+            module: moduleName,
+            permissions: Array.isArray(actions) ? actions.join(', ') : '', // Convert array to string
+            actualPermission: transformedPermissions,
+          });
+        }
+      });
+
+      // Build paginated response
+      return {
+        items: output,
+        pages: {
+          currentPage: page,
+          totalPages: Math.ceil(totalCount / limit),
+          count: totalCount,
+          limit: limit,
+          offset: skip,
+        },
+      };
+    } catch (error) {
+      throw new NotFoundException('Error fetching roles:', error);
+    }
   }
 
   async update(id: string, request: UpdateRoleDto): Promise<any> {
