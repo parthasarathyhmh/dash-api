@@ -1,12 +1,12 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, Types } from 'mongoose';
 
 export type PageDocument = HydratedDocument<Page>;
 
 @Schema({ timestamps: true, versionKey: false })
 export class Page {
-  @Prop({ required: true, unique: true })
-  id: string;
+  @Prop({ required: true, unique: false })
+  slug: string;
 
   @Prop({ required: true })
   name: string;
@@ -25,6 +25,9 @@ export class Page {
 
   @Prop({ default: false })
   isActive: boolean;
+
+  @Prop({ type: Types.ObjectId, ref: 'Footer', required: false })
+  footer?: Types.ObjectId;
 }
 
 export const PageSchema = SchemaFactory.createForClass(Page);

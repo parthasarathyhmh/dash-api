@@ -12,8 +12,6 @@ import {
 import { ApiConsumes, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { AzureStorageService } from 'src/common/azure/azur.storage.service';
-import { CONFIG } from 'src/common/config/constants';
-import { Permissions } from 'src/common/decorators/permissions.decorator';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { MultipartInterceptor } from 'src/common/interceptor/multipart.interceptor';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
@@ -28,7 +26,7 @@ export class BannerController {
     private readonly azureStorageService: AzureStorageService,
   ) {}
 
-  @Permissions(`${CONFIG.MODULES.BANNERS}_${CONFIG.ACTIONS.READ}`)
+  // @Permissions(`${CONFIG.MODULES.BANNERS}_${CONFIG.ACTIONS.READ}`)
   @Post()
   @ApiOperation({ summary: 'Create a new banner' })
   @ApiConsumes('multipart/form-data')

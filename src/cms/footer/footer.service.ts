@@ -16,6 +16,13 @@ export class FooterService {
   ) {}
 
   async create(createFooterDto: CreateFooterDto): Promise<Footer> {
+    const existingFooter = await this.footerModel
+      .findOne({ slug: createFooterDto.slug })
+      .exec();
+    if (existingFooter)
+      throw new NotFoundException(
+        `Footer with slug '${createFooterDto.slug}' already exist`,
+      );
     const footer = new this.footerModel(createFooterDto);
     return footer.save();
   }
@@ -45,14 +52,27 @@ export class FooterService {
     id: string,
     updateFooterDto: CreateFooterDto,
   ): Promise<UpdateFooterResponseDto> {
-    const footer = await this.footerModel.findById(id).exec();
-    if (!footer) {
-      throw new NotFoundException(`Footer with ID '${id}' not found.`);
+    // Check if slug already exists for another document
+    const idExists = await this.footerModel.exists({
+      slug: updateFooterDto.slug,
+      _id: { $ne: id },
+    });
+
+    if (idExists) {
+      throw new NotFoundException(
+        `Footer with slug '${updateFooterDto.slug}' already exists.`,
+      );
     }
 
-    // Update footer fields
-    Object.assign(footer, updateFooterDto);
-    const updatedFooter = await footer.save();
+    const updatedFooter = await this.footerModel.findByIdAndUpdate(
+      id,
+      updateFooterDto,
+      { new: true, runValidators: true },
+    );
+
+    if (!updatedFooter) {
+      throw new NotFoundException(`Footer with ID '${id}' not found.`);
+    }
 
     return { message: `Footer updated successfully`, updatedFooter };
   }

@@ -61,6 +61,16 @@ class FooterColumnDto {
 export class CreateFooterDto {
   @ApiProperty()
   @IsNotEmpty()
+  @IsString()
+  slug: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  name: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
   @IsNumber()
   footerColumn: number;
 

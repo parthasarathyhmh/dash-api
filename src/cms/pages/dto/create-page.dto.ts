@@ -5,7 +5,7 @@ export class CreatePageDto {
   @ApiProperty()
   @IsNotEmpty()
   @IsString()
-  id: string;
+  slug: string;
 
   @ApiProperty()
   @IsNotEmpty()
@@ -32,4 +32,9 @@ export class CreatePageDto {
   @IsBoolean()
   @IsNotEmpty()
   isActive: boolean;
+
+  @ApiProperty()
+  @IsString()
+  @IsOptional()
+  footerSlug: string;
 }

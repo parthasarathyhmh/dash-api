@@ -36,6 +36,12 @@ class FooterColumn {
 
 @Schema({ timestamps: true, versionKey: false })
 export class Footer {
+  @Prop({ required: true, unique: true })
+  slug: string;
+
+  @Prop({ required: true })
+  name: string;
+
   @Prop({ required: true })
   footerColumn: number;
 
