@@ -18,9 +18,9 @@ export class ModulesService {
         actionName: actionName,
       }),
     );
-
+    const modulesArray = Object.values(CONFIG.MODULES);
     return {
-      modules: CONFIG.MODULES,
+      modules: modulesArray,
       actions: actionsArray,
     };
   }
