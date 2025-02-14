@@ -12,14 +12,6 @@ export class ModulesService {
   ) {}
 
   getModulesAndActions() {
-    // Convert CONFIG.MODULES to an array of { moduleId, moduleName }
-    const modulesArray = Object.entries(CONFIG.MODULES).map(
-      ([moduleName, moduleId]) => ({
-        moduleId: moduleId,
-        moduleName: moduleName,
-      }),
-    );
-
     const actionsArray = Object.entries(CONFIG.ACTIONS).map(
       ([actionName, actionId]) => ({
         actionId: actionId,
@@ -28,7 +20,7 @@ export class ModulesService {
     );
 
     return {
-      modules: modulesArray,
+      modules: CONFIG.MODULES,
       actions: actionsArray,
     };
   }

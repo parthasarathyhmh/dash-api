@@ -127,7 +127,7 @@ export class AuthService {
     const payload = {
       _id: savedAdmin._id,
       email: savedAdmin.email,
-      role: savedAdmin.roles,
+      roleIds: savedAdmin.roles,
     };
 
     const token = await this.jwtService.signAsync(payload, {

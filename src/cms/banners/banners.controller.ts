@@ -26,7 +26,6 @@ export class BannerController {
     private readonly azureStorageService: AzureStorageService,
   ) {}
 
-  // @Permissions(`${CONFIG.MODULES.BANNERS}_${CONFIG.ACTIONS.READ}`)
   @Post()
   @ApiOperation({ summary: 'Create a new banner' })
   @ApiConsumes('multipart/form-data')
@@ -39,6 +38,7 @@ export class BannerController {
     return this.bannerService.processBanner(body, 'create');
   }
 
+  // @Permissions(`${CONFIG.MODULES.BANNERS}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Banner List' })
   async findAll(

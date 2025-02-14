@@ -50,13 +50,20 @@ export class AuthGuard implements CanActivate {
       );
 
       if (!requiredPermissions) return true;
-
-      const userData = await this.rolesService.getProfile(authUser);
-      if (
-        requiredPermissions &&
-        !this.hasRequiredPermissions(userData.userData, requiredPermissions)
-      ) {
-        throw new UnauthorizedException("You don't have access");
+      console.log(authUser);
+      if (requiredPermissions) {
+        const availablePermissions = await this.getAvailablePermissions(
+          authUser.roleIds,
+        );
+        console.log(availablePermissions);
+        if (
+          !this.hasRequiredPermissions(
+            availablePermissions,
+            requiredPermissions,
+          )
+        ) {
+          throw new UnauthorizedException('Insufficient permissions');
+        }
       }
     } catch (error) {
       console.error(error);
@@ -64,6 +71,12 @@ export class AuthGuard implements CanActivate {
     }
 
     return true;
+  }
+
+  private async getAvailablePermissions(roleIds: number[]): Promise<any[]> {
+    return Promise.all(
+      roleIds.map((roleId) => this.rolesService.getProfile(roleId)),
+    );
   }
 
   private hasRequiredPermissions(

@@ -82,7 +82,7 @@ export class RolesService {
         .exec();
 
       const moduleNames = Object.fromEntries(
-        Object.entries(CONFIG.MODULES).map(([key, value]) => [value, key]),
+        Object.values(CONFIG.MODULES).map((module) => [module.id, module.name]),
       );
 
       const actionNames = Object.fromEntries(
@@ -184,14 +184,9 @@ export class RolesService {
     };
   }
 
-  async getProfile(userData: any) {
-    const adminData = await this.adminModel
-      .findById(userData._id)
-      .populate({
-        path: 'role',
-      })
-      .select('-password')
-      .exec();
+  async getProfile(roleId: any) {
+    console.log(roleId);
+    const adminData = await this.rolesModel.findById(roleId).exec();
     return {
       userData: adminData,
     };
@@ -209,7 +204,7 @@ export class RolesService {
 
     // Create module mapping dynamically from CONFIG
     const moduleNames = Object.fromEntries(
-      Object.entries(CONFIG.MODULES).map(([key, value]) => [key, value]),
+      Object.values(CONFIG.MODULES).map((module) => [module.name, module.id]),
     );
 
     for (const permission of permissions) {
