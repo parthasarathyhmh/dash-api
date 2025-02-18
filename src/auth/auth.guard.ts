@@ -41,33 +41,25 @@ export class AuthGuard implements CanActivate {
         secret: this.jwtSecret,
       });
 
-      const authUser = payload;
-      request.user = authUser;
-
-      const requiredPermissions = this.reflector.get<string[]>(
-        'permissions',
-        context.getHandler(),
-      );
-
-      if (!requiredPermissions) return true;
-      console.log(authUser);
-      if (requiredPermissions) {
-        const availablePermissions = await this.getAvailablePermissions(
-          authUser.roleIds,
-        );
-        console.log(availablePermissions);
-        if (
-          !this.hasRequiredPermissions(
-            availablePermissions,
-            requiredPermissions,
-          )
-        ) {
-          throw new UnauthorizedException('Insufficient permissions');
-        }
-      }
-    } catch (error) {
-      console.error(error);
+      request.user = payload;
+    } catch {
       throw new UnauthorizedException('Invalid token');
+    }
+    const requiredPermissions = this.reflector.get<string>(
+      'permissions',
+      context.getHandler(),
+    );
+
+    if (!requiredPermissions) return true;
+    if (requiredPermissions) {
+      const availablePermissions = await this.getAvailablePermissions(
+        request.user.roleIds,
+      );
+      if (
+        !this.hasRequiredPermissions(availablePermissions, requiredPermissions)
+      ) {
+        throw new UnauthorizedException('Insufficient permissions');
+      }
     }
 
     return true;
@@ -80,13 +72,25 @@ export class AuthGuard implements CanActivate {
   }
 
   private hasRequiredPermissions(
-    userData: any,
-    requiredPermissions: string[],
+    availablePermissions: any[],
+    requiredPermissions: string,
   ): boolean {
-    const userPermissions = userData.role.permissions;
-    const res = requiredPermissions.some((permission) =>
-      userPermissions.includes(permission),
-    );
-    return res;
+    if (!availablePermissions.length) {
+      return false;
+    }
+    console.log('availablePermissions', JSON.stringify(availablePermissions));
+    console.log(requiredPermissions);
+
+    const [module, triggeredAction] = requiredPermissions?.split('_') || [];
+    if (!module || !triggeredAction) {
+      throw new UnauthorizedException('Invalid required permissions format');
+    }
+
+    return availablePermissions.some((permit) => {
+      const userPermissions = permit.permissions;
+      console.log(userPermissions);
+
+      return userPermissions?.[module]?.includes(triggeredAction);
+    });
   }
 }

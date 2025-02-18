@@ -185,11 +185,12 @@ export class RolesService {
   }
 
   async getProfile(roleId: any) {
-    console.log(roleId);
     const adminData = await this.rolesModel.findById(roleId).exec();
-    return {
-      userData: adminData,
-    };
+    if (adminData) {
+      return adminData;
+    }
+
+    return { userData: null }; // Handle the case when adminData is null
   }
 
   private async processPermissions(
