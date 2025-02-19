@@ -144,8 +144,9 @@ export class AuthService {
       page,
       limit,
       filter,
-      ['roles'],
-      ['-password', '-passwordResetHash'],
+      undefined,
+      undefined,
+      'Admin',
     );
   }
 

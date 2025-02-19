@@ -1,5 +1,15 @@
 export const getModulePipeline = (moduleName: string): any[] => {
   const pipelines: Record<string, any[]> = {
+    Admin: [
+      {
+        $lookup: {
+          from: 'roles', // The actual collection name in MongoDB
+          localField: 'roles', // Field in Admin schema
+          foreignField: '_id', // Field in Roles schema
+          as: 'roles', // Alias for joined roles
+        },
+      },
+    ],
     Inventory: [
       {
         $lookup: {

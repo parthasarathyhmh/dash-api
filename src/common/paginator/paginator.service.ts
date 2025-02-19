@@ -46,8 +46,8 @@ export class PaginationService {
       // Fetch the pipeline dynamically
       const modulePipeline = getModulePipeline(moduleName);
       const aggregationPipeline = [
-        { $match: query },
         ...modulePipeline,
+        { $match: query },
         { $skip: skip },
         { $limit: limit },
         { $sort: sortOptions },
@@ -95,10 +95,22 @@ export class PaginationService {
         const schemaType = schemaPaths[parentField];
 
         if (schemaType) {
-          // Check if the parent field is an object or array (nested structure)
-          searchConditions.push({
-            [`${parentField}.${childField}`]: { $regex: value, $options: 'i' },
-          });
+          if (schemaType.instance === 'Array') {
+            // Use $elemMatch for searching inside an array of objects
+            searchConditions.push({
+              [parentField]: {
+                $elemMatch: { [childField]: { $regex: value, $options: 'i' } },
+              },
+            });
+          } else {
+            // Handle nested object fields normally
+            searchConditions.push({
+              [`${parentField}.${childField}`]: {
+                $regex: value,
+                $options: 'i',
+              },
+            });
+          }
         } else {
           throw new Error(`Unsupported nested field: ${key}`);
         }
