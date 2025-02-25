@@ -37,4 +37,8 @@ export class CreatePageDto {
   @IsString()
   @IsOptional()
   footerSlug: string;
+
+  @ApiProperty({ type: Object, required: false })
+  @IsOptional()
+  footerContent?: Record<string, any>;
 }

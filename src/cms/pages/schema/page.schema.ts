@@ -28,6 +28,9 @@ export class Page {
 
   @Prop({ type: Types.ObjectId, ref: 'Footer', required: false })
   footer?: Types.ObjectId;
+
+  @Prop({ type: Object, required: false })
+  footerContent?: Record<string, any>;
 }
 
 export const PageSchema = SchemaFactory.createForClass(Page);
