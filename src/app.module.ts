@@ -20,6 +20,7 @@ import { RoutingModule } from './routing/routing.module';
 import { RulesModule } from './rules/rules.module';
 import { TaxesModule } from './taxes/taxes.module';
 import { TerritoryModule } from './territory/territory.module';
+import { MessagequeueModule } from './messagequeue/messagequeue.module';
 
 @Module({
   imports: [
@@ -70,6 +71,8 @@ import { TerritoryModule } from './territory/territory.module';
     BannersModule,
 
     FooterModule,
+
+    MessagequeueModule,
   ],
 })
 export class AppModule {}
