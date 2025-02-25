@@ -24,7 +24,7 @@ export class Admin {
   @Prop({ required: false })
   passwordUpdatedAt: Date;
 
-  @Prop({ required: false })
+  @Prop({ required: false, default: false })
   passwordResetSent?: boolean;
 
   @Prop({ required: false })

@@ -84,4 +84,19 @@ export class AuthController {
   async update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return await this.authService.update(id, updateUserDto);
   }
+
+  // @Post('forget-password')
+  // @ApiOperation({ summary: 'Forget password' })
+  // @ApiBody({ type: ForgetPasswordDto })
+  // @ApiResponse({
+  //   status: 201,
+  //   description: 'Password reset link sent',
+  // })
+  // @ApiResponse({
+  //   status: 403,
+  //   description: 'Forbidden',
+  // })
+  // async forgetPassword(@Body() forgetPasswordDto: ForgetPasswordDto) {
+  //   return await this.authService.forgetPassword(forgetPasswordDto);
+  // }
 }

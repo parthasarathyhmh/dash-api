@@ -70,16 +70,8 @@ export class AuthService {
         'Login failed, please check your credentials.',
       );
     }
-    const payload = {
-      _id: admin._id,
-      email: admin.email,
-      roleIds: admin.roles,
-    };
+    const token = await this.generateJwtToken(admin);
 
-    const token = await this.jwtService.signAsync(payload, {
-      secret: this.passwordSecret,
-      expiresIn: this.passwordExpiry,
-    });
     return { token, id: admin._id.toString() };
   }
 
@@ -123,17 +115,7 @@ export class AuthService {
     });
 
     const savedAdmin = await newAdmin.save();
-
-    const payload = {
-      _id: savedAdmin._id,
-      email: savedAdmin.email,
-      roleIds: savedAdmin.roles,
-    };
-
-    const token = await this.jwtService.signAsync(payload, {
-      secret: this.passwordSecret,
-      expiresIn: this.passwordExpiry,
-    });
+    const token = await this.generateJwtToken(savedAdmin);
 
     return { token, id: savedAdmin._id.toString() };
   }
@@ -216,5 +198,18 @@ export class AuthService {
   async findAdminByRoleId(id: string) {
     const adminsWithRole = await this.genericrepository.findAdminByRoleId(id);
     return adminsWithRole[0] ? false : true;
+  }
+
+  private async generateJwtToken(admin): Promise<string> {
+    const payload = {
+      _id: admin._id,
+      email: admin.email,
+      roleIds: admin.roles,
+    };
+
+    return this.jwtService.signAsync(payload, {
+      secret: this.passwordSecret,
+      expiresIn: this.passwordExpiry,
+    });
   }
 }
