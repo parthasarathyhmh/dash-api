@@ -1,3 +1,4 @@
+import { AppModule } from '@/app.module';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Admin, AdminSchema } from '../src/auth/schemas/admin.schema';
@@ -9,7 +10,7 @@ import { SeederService } from './seeder.service';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost:7017/sync-db'),
+    AppModule,
     MongooseModule.forFeature([
       { name: Admin.name, schema: AdminSchema },
       { name: Role.name, schema: RoleSchema },
