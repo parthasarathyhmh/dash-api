@@ -77,6 +77,6 @@ import { TerritoryModule } from './territory/territory.module';
 
     DistributorsModule,
   ],
-  exports: [MongooseModule],
+  //exports: [MongooseModule],
 })
 export class AppModule {}
