@@ -1,12 +1,12 @@
-import { FilterDto, Paginated } from '@/common/dtos/pagination-dto';
-import { PaginationService } from '@/common/paginator/paginator.service';
-import {
-  Distributor,
-  DistributorDocument,
-} from '@/common/schemas/distributor.schema';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { PaginationService } from 'src/common/paginator/paginator.service';
+import {
+  Distributor,
+  DistributorDocument,
+} from 'src/common/schemas/distributor.schema';
 
 @Injectable()
 export class DistributorsService {

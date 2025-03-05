@@ -1,8 +1,8 @@
-import { FilterDto, PageDto, Paginated } from '@/common/dtos/pagination-dto';
-import { FilterPipe } from '@/common/paginator/paginator.transform.pipe';
-import { Distributor } from '@/common/schemas/distributor.schema';
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
+import { Distributor } from 'src/common/schemas/distributor.schema';
 import { DistributorsService } from './distributors.service';
 
 @ApiTags('Distributors')

@@ -1,7 +1,7 @@
-import { PaginationService } from '@/common/paginator/paginator.service';
-import { DistributorSchema } from '@/common/schemas/distributor.schema';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { PaginationService } from 'src/common/paginator/paginator.service';
+import { DistributorSchema } from 'src/common/schemas/distributor.schema';
 import { DistributorsController } from './distributors.controller';
 import { DistributorsService } from './distributors.service';
 
