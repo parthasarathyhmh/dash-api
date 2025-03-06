@@ -1,0 +1,59 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
+import { CreateWorkspaceDto } from './dto/create-workspace.dto';
+import { UpdateWorkspaceDto } from './dto/update-workspace.dto';
+import { Workspace } from './schema/workspace.schema';
+import { WorkspaceService } from './workspace.service';
+
+@ApiTags('Workspace')
+@Controller('workspace')
+export class WorkspaceController {
+  constructor(private readonly workspaceService: WorkspaceService) {}
+
+  @Post()
+  @ApiOperation({ summary: 'Create a new Workspace' })
+  async create(
+    @Body() createWorkspaceDto: CreateWorkspaceDto,
+  ): Promise<Workspace> {
+    return this.workspaceService.create(createWorkspaceDto);
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'Workspace List' })
+  async findAll(
+    @Query() query: PageDto,
+    @Query(new FilterPipe()) filter: FilterDto,
+  ): Promise<Paginated<Workspace>> {
+    const { page, limit } = query;
+    return this.workspaceService.findAll(page, limit, filter);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.workspaceService.findOne(+id);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id') id: string,
+    @Body() updateWorkspaceDto: UpdateWorkspaceDto,
+  ) {
+    return this.workspaceService.update(+id, updateWorkspaceDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.workspaceService.remove(+id);
+  }
+}
