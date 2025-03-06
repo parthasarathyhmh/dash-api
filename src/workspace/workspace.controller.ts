@@ -23,9 +23,7 @@ export class WorkspaceController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new Workspace' })
-  async create(
-    @Body() createWorkspaceDto: CreateWorkspaceDto,
-  ): Promise<Workspace> {
+  async create(@Body() createWorkspaceDto: CreateWorkspaceDto) {
     return this.workspaceService.create(createWorkspaceDto);
   }
 
@@ -40,16 +38,18 @@ export class WorkspaceController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.workspaceService.findOne(+id);
+  @ApiOperation({ summary: 'Workspace Detail' })
+  async findOne(@Param('id') id: string) {
+    return this.workspaceService.findOne(id);
   }
 
   @Patch(':id')
-  update(
+  @ApiOperation({ summary: 'Workspace Edit' })
+  async update(
     @Param('id') id: string,
     @Body() updateWorkspaceDto: UpdateWorkspaceDto,
   ) {
-    return this.workspaceService.update(+id, updateWorkspaceDto);
+    return this.workspaceService.update(id, updateWorkspaceDto);
   }
 
   @Delete(':id')

@@ -4,7 +4,10 @@ import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { CreateWorkspaceDto } from './dto/create-workspace.dto';
-import { UpdateWorkspaceDto } from './dto/update-workspace.dto';
+import {
+  UpdateResponseDto,
+  UpdateWorkspaceDto,
+} from './dto/update-workspace.dto';
 import { Workspace, WorkspaceDocument } from './schema/workspace.schema';
 
 @Injectable()
@@ -49,12 +52,41 @@ export class WorkspaceService {
     );
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} workspace`;
+  async findOne(id: string) {
+    const workspace = await this.workspaceModel.findById(id).exec();
+    if (!workspace) {
+      throw new BadRequestException(`Workspace not found`);
+    }
+    return workspace;
   }
 
-  update(id: number, updateWorkspaceDto: UpdateWorkspaceDto) {
-    return `This action updates a #${id} workspace`;
+  async update(
+    id: string,
+    updateWorkspaceDto: UpdateWorkspaceDto,
+  ): Promise<UpdateResponseDto> {
+    const { code, slug } = updateWorkspaceDto;
+
+    // Check if code or slug already exists in another workspace (excluding the current one)
+    const existingWorkspace = await this.workspaceModel.findOne({
+      $or: [{ code }, { slug }],
+      _id: { $ne: id },
+    });
+
+    if (existingWorkspace) {
+      const duplicatedField =
+        existingWorkspace.code === updateWorkspaceDto.code ? 'code' : 'slug';
+      throw new BadRequestException(`The ${duplicatedField} is already exist.`);
+    }
+
+    const workspace = await this.workspaceModel
+      .findByIdAndUpdate(id, { ...updateWorkspaceDto }, { new: true })
+      .exec();
+
+    if (!workspace) {
+      throw new BadRequestException(`Workspace with ${id} not found`);
+    }
+
+    return { message: `Workspace updated successfully`, workspace };
   }
 
   remove(id: number) {
