@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class LoginDto {
   @ApiProperty({
@@ -28,9 +28,7 @@ export class LoginDto {
     example: 'aoidofhun&^%7GWU4876WENWOO28734',
     type: String,
   })
-  @IsNotEmpty({
-    message: 'recaptchaToken required',
-  })
+  @IsOptional()
   recaptchaToken: string;
 }
 

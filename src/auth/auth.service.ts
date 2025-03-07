@@ -57,11 +57,11 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const { email, password, recaptchaToken } = loginDto;
     // Verify the reCAPTCHA token
-    const isRecaptchaValid =
-      await this.recaptchaService.verifyToken(recaptchaToken);
-    if (!isRecaptchaValid) {
-      throw new UnauthorizedException('reCAPTCHA validation failed');
-    }
+    // const isRecaptchaValid =
+    //   await this.recaptchaService.verifyToken(recaptchaToken);
+    // if (!isRecaptchaValid) {
+    //   throw new UnauthorizedException('reCAPTCHA validation failed');
+    // }
 
     const admin = await this.adminModel.findOne({ email }).exec();
 
