@@ -32,7 +32,12 @@ export class PaginationService {
         ([_, value]) => value !== undefined && value !== null && value !== '',
       );
       for (const [key, value] of validFilters) {
-        query[key] = value;
+        // If filter is multi select, convert it to an array
+        if (value.includes(',')) {
+          query[key] = { $in: value.split(',') };
+        } else {
+          query[key] = value;
+        }
       }
     }
 
