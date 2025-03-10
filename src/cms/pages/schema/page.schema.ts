@@ -11,6 +11,9 @@ export class Page {
   @Prop({ required: true })
   name: string;
 
+  @Prop({ required: true })
+  dtCode: string;
+
   @Prop({ type: Object, required: false })
   header?: Record<string, any>;
 

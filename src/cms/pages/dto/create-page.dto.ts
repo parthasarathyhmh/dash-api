@@ -12,6 +12,11 @@ export class CreatePageDto {
   @IsString()
   name: string;
 
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  dtCode: string;
+
   @ApiProperty({ type: Object, required: false })
   @IsOptional()
   header?: Record<string, any>;
