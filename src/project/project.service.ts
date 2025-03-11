@@ -74,8 +74,12 @@ export class ProjectService {
     const workspaceItems = workspaces.items;
 
     // Flatten all projects from all workspaces
-    const allProjects = workspaceItems.flatMap(
-      (workspace) => workspace.projects,
+    const allProjects = workspaceItems.flatMap((workspace) =>
+      workspace.projects.map((project) => ({
+        ...JSON.parse(JSON.stringify(project)), // Convert subdocument to plain object
+        workspaceCode: workspace.code, // Add workspaceCode dynamically
+        workspaceName: workspace.name,
+      })),
     );
 
     // Apply pagination
