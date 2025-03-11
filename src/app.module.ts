@@ -23,6 +23,7 @@ import { RulesModule } from './rules/rules.module';
 import { TaxesModule } from './taxes/taxes.module';
 import { TerritoryModule } from './territory/territory.module';
 import { WorkspaceModule } from './workspace/workspace.module';
+import { ProjectModule } from './project/project.module';
 
 @Module({
   imports: [
@@ -79,6 +80,8 @@ import { WorkspaceModule } from './workspace/workspace.module';
     DistributorsModule,
 
     WorkspaceModule,
+
+    ProjectModule,
   ],
   //exports: [MongooseModule],
 })

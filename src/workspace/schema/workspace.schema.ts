@@ -19,7 +19,7 @@ export class Project {
   code: string;
 
   @ApiProperty()
-  @Prop({ required: true })
+  @Prop({ required: false })
   slug: string;
 
   @ApiProperty()
