@@ -6,8 +6,11 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
+import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { ProjectService } from './project.service';
@@ -19,13 +22,18 @@ export class ProjectController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new Project' })
-  create(@Body() createProjectDto: CreateProjectDto) {
+  async create(@Body() createProjectDto: CreateProjectDto) {
     return this.projectService.create(createProjectDto);
   }
 
   @Get()
-  findAll() {
-    return this.projectService.findAll();
+  @ApiOperation({ summary: 'Project List' })
+  async findAll(
+    @Query() query: PageDto,
+    @Query(new FilterPipe()) filter: FilterDto,
+  ) {
+    const { page, limit } = query;
+    return this.projectService.findAll(page, limit, filter);
   }
 
   @Get(':id')

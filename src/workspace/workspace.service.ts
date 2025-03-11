@@ -40,8 +40,8 @@ export class WorkspaceService {
   }
 
   async findAll(
-    page = 1,
-    limit = 15,
+    page: number,
+    limit: number,
     filter: FilterDto,
   ): Promise<Paginated<Workspace>> {
     return this.paginationService.paginate(

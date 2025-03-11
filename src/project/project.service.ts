@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { FilterDto } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import {
   Workspace,
@@ -62,8 +63,35 @@ export class ProjectService {
     return workspace;
   }
 
-  findAll() {
-    return `This action returns all project`;
+  async findAll(page = 1, limit = 15, filter: FilterDto) {
+    const workspaces = await this.paginationService.paginate(
+      this.workspaceModel,
+      undefined,
+      undefined,
+      filter,
+    );
+
+    const workspaceItems = workspaces.items;
+
+    // Flatten all projects from all workspaces
+    const allProjects = workspaceItems.flatMap(
+      (workspace) => workspace.projects,
+    );
+
+    // Apply pagination
+    const startIndex = (page - 1) * limit;
+    const paginatedProjects = allProjects.slice(startIndex, startIndex + limit);
+
+    const paginationMeta = this.paginationService.pageData(
+      page,
+      limit,
+      allProjects.length,
+    );
+
+    return {
+      items: paginatedProjects,
+      pages: paginationMeta,
+    };
   }
 
   findOne(id: number) {
