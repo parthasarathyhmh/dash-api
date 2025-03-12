@@ -7,6 +7,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { FilterDto } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
+import { UpdateResponseDto } from 'src/workspace/dto/update-workspace.dto';
 import {
   Workspace,
   WorkspaceDocument,
@@ -102,8 +103,45 @@ export class ProjectService {
     return `This action returns a #${id} project`;
   }
 
-  update(id: number, updateProjectDto: UpdateProjectDto) {
-    return `This action updates a #${id} project`;
+  async update(
+    id: string,
+    updateProjectDto: UpdateProjectDto,
+  ): Promise<UpdateResponseDto> {
+    const { workspaceCode, code, slug } = updateProjectDto;
+    const workspace = await this.workspaceModel
+      .findOne({
+        code: workspaceCode,
+      })
+      .exec();
+
+    if (!workspace) throw new NotFoundException(`Workspace not found`);
+
+    // Find the project within the workspace using the given project ID
+    const projectIndex = workspace.projects.findIndex(
+      (project) => (project as any)._id.toString() === id,
+    );
+    if (projectIndex === -1) throw new NotFoundException(`Project not found`);
+
+    const projectToUpdate = workspace.projects[projectIndex];
+
+    // Check if the new code or slug already exists in another project
+    const existingProject = workspace.projects.find(
+      (project) =>
+        (project as any)._id.toString() !== id &&
+        (project.code === code || project.slug === slug),
+    );
+
+    if (existingProject) {
+      const duplicatedField = existingProject.code === code ? 'code' : 'slug';
+      throw new BadRequestException(`The ${duplicatedField} is already exist.`);
+    }
+
+    // Update the project fields
+    Object.assign(projectToUpdate, updateProjectDto, { updatedAt: new Date() });
+
+    await workspace.save();
+
+    return { message: `Project updated successfully`, workspace };
   }
 
   remove(id: number) {
