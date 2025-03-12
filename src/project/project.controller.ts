@@ -1,7 +1,6 @@
 import {
   Body,
   Controller,
-  Delete,
   Get,
   Param,
   Patch,
@@ -36,21 +35,12 @@ export class ProjectController {
     return this.projectService.findAll(page, limit, filter);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.projectService.findOne(+id);
-  }
-
   @Patch(':id')
+  @ApiOperation({ summary: 'Edit Project' })
   async update(
     @Param('id') id: string,
     @Body() updateProjectDto: UpdateProjectDto,
   ) {
     return this.projectService.update(id, updateProjectDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.projectService.remove(+id);
   }
 }

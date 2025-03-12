@@ -43,7 +43,6 @@ export class ProjectService {
       throw new BadRequestException(`The ${duplicatedField} is already exist.`);
     }
 
-    // Create a new project object
     const newProject = {
       name: createProjectDto.name,
       description: createProjectDto.description,
@@ -99,10 +98,6 @@ export class ProjectService {
     };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} project`;
-  }
-
   async update(
     id: string,
     updateProjectDto: UpdateProjectDto,
@@ -142,9 +137,5 @@ export class ProjectService {
     await workspace.save();
 
     return { message: `Project updated successfully`, workspace };
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} project`;
   }
 }
