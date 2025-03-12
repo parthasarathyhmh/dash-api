@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsNotEmpty,
+  IsNotEmptyObject,
   IsObject,
   IsOptional,
   IsString,
@@ -31,6 +32,7 @@ export class CreateWorkspaceDto {
   @ApiProperty({ type: Object })
   @IsNotEmpty()
   @IsObject()
+  @IsNotEmptyObject()
   locale: Record<string, any>;
 
   @ApiProperty()
