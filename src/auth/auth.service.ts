@@ -203,6 +203,7 @@ export class AuthService {
   private async generateJwtToken(admin): Promise<string> {
     const payload = {
       _id: admin._id,
+      name: admin.name,
       email: admin.email,
       roleIds: admin.roles,
     };

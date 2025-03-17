@@ -17,8 +17,8 @@ export class DistributorsService {
   ) {}
 
   async findAll(
-    page = 1,
-    limit = 15,
+    page: number,
+    limit: number,
     filter: FilterDto,
   ): Promise<Paginated<Distributor>> {
     return this.paginationService.paginate(
