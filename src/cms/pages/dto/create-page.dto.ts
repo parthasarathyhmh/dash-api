@@ -40,10 +40,10 @@ export class CreatePageDto {
 
   @ApiProperty()
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   footerSlug: string;
 
-  @ApiProperty({ type: Object, required: false })
-  @IsOptional()
-  footerContent?: Record<string, any>;
+  @ApiProperty({ type: Object, required: true })
+  @IsNotEmpty()
+  footerContent: Record<string, any>;
 }
