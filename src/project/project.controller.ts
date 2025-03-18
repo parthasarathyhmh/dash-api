@@ -8,8 +8,6 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CONFIG } from 'src/common/config/constants';
-import { Permissions } from 'src/common/decorators/permissions.decorator';
 import { FilterDto, PageDto } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreateProjectDto } from './dto/create-project.dto';
@@ -21,14 +19,14 @@ import { ProjectService } from './project.service';
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
-  @Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.CREATE}`)
+  //@Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.CREATE}`)
   @Post()
   @ApiOperation({ summary: 'Create a new Project' })
   async create(@Body() createProjectDto: CreateProjectDto) {
     return this.projectService.create(createProjectDto);
   }
 
-  @Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.READ}`)
+  //@Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Project List' })
   async findAll(
@@ -39,7 +37,7 @@ export class ProjectController {
     return this.projectService.findAll(page, limit, filter);
   }
 
-  @Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.UPDATE}`)
+  //@Permissions(`${CONFIG.MODULES.PROJECT.id}_${CONFIG.ACTIONS.UPDATE}`)
   @Patch(':id')
   @ApiOperation({ summary: 'Edit Project' })
   async update(

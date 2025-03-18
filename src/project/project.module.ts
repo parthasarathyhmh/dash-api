@@ -8,11 +8,13 @@ import {
 } from 'src/workspace/schema/workspace.schema';
 import { ProjectController } from './project.controller';
 import { ProjectService } from './project.service';
+import { Project, ProjectSchema } from './schema/project.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: Workspace.name, schema: WorkspaceSchema },
+      { name: Project.name, schema: ProjectSchema },
     ]),
     RolesModule,
   ],
