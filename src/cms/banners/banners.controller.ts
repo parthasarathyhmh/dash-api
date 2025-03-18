@@ -12,8 +12,8 @@ import {
 import { ApiConsumes, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { AzureStorageService } from 'src/common/azure/azur.storage.service';
-// import { CONFIG } from 'src/common/config/constants';
-// import { Permissions } from 'src/common/decorators/permissions.decorator';
+import { CONFIG } from 'src/common/config/constants';
+import { Permissions } from 'src/common/decorators/permissions.decorator';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { MultipartInterceptor } from 'src/common/interceptor/multipart.interceptor';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
@@ -28,6 +28,7 @@ export class BannerController {
     private readonly azureStorageService: AzureStorageService,
   ) {}
 
+  @Permissions(`${CONFIG.MODULES.BANNERS.id}_${CONFIG.ACTIONS.CREATE}`)
   @Post()
   @ApiOperation({ summary: 'Create a new banner' })
   @ApiConsumes('multipart/form-data')
@@ -40,7 +41,7 @@ export class BannerController {
     return this.bannerService.processBanner(body, 'create');
   }
 
-  // @Permissions(`${CONFIG.MODULES.PAGES.id}_${CONFIG.ACTIONS.READ}`)
+  @Permissions(`${CONFIG.MODULES.BANNERS.id}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Banner List' })
   async findAll(
@@ -51,6 +52,7 @@ export class BannerController {
     return this.bannerService.findAll(page, limit, filter);
   }
 
+  @Permissions(`${CONFIG.MODULES.BANNERS.id}_${CONFIG.ACTIONS.READ}`)
   @Get(':id')
   @ApiOperation({ summary: 'Get a banner by ID' })
   @ApiParam({ name: 'id', type: String })
@@ -58,6 +60,7 @@ export class BannerController {
     return this.bannerService.findOne(id);
   }
 
+  @Permissions(`${CONFIG.MODULES.BANNERS.id}_${CONFIG.ACTIONS.UPDATE}`)
   @Patch(':id')
   @UseInterceptors(MultipartInterceptor)
   async update(
@@ -71,6 +74,7 @@ export class BannerController {
     return this.bannerService.processBanner(body, 'update', bannerId);
   }
 
+  @Permissions(`${CONFIG.MODULES.BANNERS.id}_${CONFIG.ACTIONS.DELETE}`)
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a banner by ID' })
   @ApiParam({ name: 'id', type: String })

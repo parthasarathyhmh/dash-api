@@ -9,6 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { CONFIG } from 'src/common/config/constants';
+import { Permissions } from 'src/common/decorators/permissions.decorator';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreateFooterDto } from './dto/create-footer.dto';
@@ -21,12 +23,14 @@ import { Footer } from './schema/footer.schema';
 export class FooterController {
   constructor(private readonly footerService: FooterService) {}
 
+  @Permissions(`${CONFIG.MODULES.FOOTERS.id}_${CONFIG.ACTIONS.CREATE}`)
   @Post()
   @ApiOperation({ summary: 'Create a new Footer' })
   async create(@Body() createFooterDto: CreateFooterDto): Promise<Footer> {
     return this.footerService.create(createFooterDto);
   }
 
+  @Permissions(`${CONFIG.MODULES.FOOTERS.id}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Footer List' })
   async findAll(
@@ -37,12 +41,14 @@ export class FooterController {
     return this.footerService.findAll(page, limit, filter);
   }
 
+  @Permissions(`${CONFIG.MODULES.FOOTERS.id}_${CONFIG.ACTIONS.READ}`)
   @Get(':id')
   @ApiOperation({ summary: 'Get a Footer by ID' })
   async findOne(@Param('id') id: string): Promise<Footer> {
     return this.footerService.findOne(id);
   }
 
+  @Permissions(`${CONFIG.MODULES.FOOTERS.id}_${CONFIG.ACTIONS.UPDATE}`)
   @Patch(':id')
   @ApiOperation({ summary: 'Update a Footer by ID' })
   async update(
@@ -52,6 +58,7 @@ export class FooterController {
     return this.footerService.update(id, updateFooterDto);
   }
 
+  @Permissions(`${CONFIG.MODULES.FOOTERS.id}_${CONFIG.ACTIONS.DELETE}`)
   @Delete(':id')
   @ApiOperation({ summary: 'Delete by Footer ID' })
   async remove(@Param('id') id: string) {

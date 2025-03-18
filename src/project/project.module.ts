@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { PaginationService } from 'src/common/paginator/paginator.service';
+import { RolesModule } from 'src/role-permission/roles/roles.module';
 import {
   Workspace,
   WorkspaceSchema,
@@ -13,6 +14,7 @@ import { ProjectService } from './project.service';
     MongooseModule.forFeature([
       { name: Workspace.name, schema: WorkspaceSchema },
     ]),
+    RolesModule,
   ],
   controllers: [ProjectController],
   providers: [ProjectService, PaginationService],
