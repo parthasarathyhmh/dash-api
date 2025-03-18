@@ -56,23 +56,45 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const { email, password, recaptchaToken } = loginDto;
-    // Verify the reCAPTCHA token
-    // const isRecaptchaValid =
-    //   await this.recaptchaService.verifyToken(recaptchaToken);
+
+    // Verify the reCAPTCHA token (Uncomment if needed)
+    // const isRecaptchaValid = await this.recaptchaService.verifyToken(recaptchaToken);
     // if (!isRecaptchaValid) {
-    //   throw new UnauthorizedException('reCAPTCHA validation failed');
+    //     throw new UnauthorizedException('reCAPTCHA validation failed');
     // }
 
     const admin = await this.adminModel.findOne({ email }).exec();
-
     if (!admin || !(await argon2.verify(admin.password, password))) {
       throw new UnauthorizedException(
         'Login failed, please check your credentials.',
       );
     }
+
+    const roleIds = admin.roles || [];
+
+    // Fetch roles along with populated projects and their workspace
+    const roles = await this.rolesModel
+      .find({ _id: { $in: roleIds } })
+      .populate({
+        path: 'projects',
+        populate: { path: 'workspace' },
+      })
+      .exec();
+
+    // Extract permissions
+    const availablePermissions = this.extractPermissions(roles);
+
+    // Extract projects organized by workspaces
+    const availableProjects = this.extractProjects(roles);
+
     const token = await this.generateJwtToken(admin);
 
-    return { token, id: admin._id.toString() };
+    return {
+      token,
+      id: admin._id.toString(),
+      availablePermissions,
+      availableProjects,
+    };
   }
 
   async signup(signupDto: SignupDto): Promise<SignupResponseDto> {
@@ -212,5 +234,55 @@ export class AuthService {
       secret: this.passwordSecret,
       expiresIn: this.passwordExpiry,
     });
+  }
+
+  // Extract permissions from roles
+  private extractPermissions(roles: any[]): Record<string, any> {
+    return roles.reduce((acc, role) => {
+      for (const [moduleId, actionIds] of Object.entries(role.permissions)) {
+        acc[moduleId] = actionIds;
+      }
+      return acc;
+    }, {});
+  }
+
+  // Extract unique projects and organize them by workspace
+  private extractProjects(roles: any[]): any[] {
+    const projectSet = new Map<string, any>(); // Track unique projects by _id
+
+    for (const role of roles) {
+      for (const project of role.projects || []) {
+        const projectId = (project as any)._id.toString();
+        if (!projectSet.has(projectId)) {
+          projectSet.set(projectId, project);
+        }
+      }
+    }
+
+    const uniqueProjects = Array.from(projectSet.values());
+
+    // Organize unique projects under their respective workspaces
+    const workspaceMap = new Map();
+    for (const project of uniqueProjects) {
+      if (!project.workspace) continue; // Ensure project has a workspace
+
+      const workspaceId = (project.workspace as any)._id.toString();
+      if (!workspaceMap.has(workspaceId)) {
+        workspaceMap.set(workspaceId, {
+          workspaceId,
+          workspaceName: project.workspace.name, // Store workspace name
+          projects: [],
+        });
+      }
+
+      workspaceMap.get(workspaceId).projects.push({
+        projectId: (project as any)._id?.toString(),
+        projectName: project.name,
+        projectCode: project.code,
+        lastUpdated: (project as any).updatedAt?.toISOString() || null,
+      });
+    }
+
+    return [...workspaceMap.values()];
   }
 }
