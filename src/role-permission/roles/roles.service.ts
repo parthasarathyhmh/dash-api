@@ -44,6 +44,7 @@ export class RolesService {
     const createPayload = {
       roleName: request.roleName,
       permissions: loadedPermissions,
+      projects: request.projects,
     };
 
     const newRole = new this.rolesModel(createPayload);
@@ -152,6 +153,7 @@ export class RolesService {
     const updatePayload = {
       roleName: request.roleName,
       permissions: loadedPermissions,
+      projects: request.projects,
     };
     const update = await this.rolesModel.findByIdAndUpdate(id, updatePayload, {
       new: true,
