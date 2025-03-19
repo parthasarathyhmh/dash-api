@@ -83,6 +83,23 @@ export const getModulePipeline = (moduleName: string): any[] => {
         },
       },
       {
+        $addFields: {
+          projectNames: {
+            $cond: {
+              if: { $isArray: '$projects' }, //for ProjectNames array in roles grid response
+              then: {
+                $map: {
+                  input: '$projects',
+                  as: 'project',
+                  in: '$$project.name',
+                },
+              },
+              else: [],
+            },
+          },
+        },
+      },
+      {
         $unwind: {
           path: '$projects', // Unwind the projects array (if multiple projects exist)
           preserveNullAndEmptyArrays: true,
