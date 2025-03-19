@@ -1,6 +1,8 @@
 import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
 
 export enum Module {
+  WORKSPACE = 'Workspace',
+  PROJECT = 'Project',
   ROLES = 'Roles',
   USER = 'Users',
   SETTINGS = 'Settings',
