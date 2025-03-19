@@ -3,10 +3,26 @@ export const getModulePipeline = (moduleName: string): any[] => {
     Admin: [
       {
         $lookup: {
-          from: 'roles', // The actual collection name in MongoDB
+          from: 'roles', // The actual collection name in MongoDB need to join
           localField: 'roles', // Field in Admin schema
           foreignField: '_id', // Field in Roles schema
           as: 'roles', // Alias for joined roles
+        },
+      },
+    ],
+    Project: [
+      {
+        $lookup: {
+          from: 'workspaces',
+          localField: 'workspace',
+          foreignField: '_id',
+          as: 'workspace',
+        },
+      },
+      {
+        $unwind: {
+          path: '$workspace',
+          preserveNullAndEmptyArrays: true, // projects without a workspace also display
         },
       },
     ],

@@ -62,7 +62,9 @@ export class ProjectService {
       page,
       limit,
       filter,
-      ['workspace'],
+      undefined,
+      undefined,
+      'Project',
     );
   }
 

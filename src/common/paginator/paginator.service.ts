@@ -25,7 +25,7 @@ export class PaginationService {
         query.$and = searchConditions;
       }
     }
-
+    console.log(JSON.stringify(query));
     // Apply field-specific filters
     if (filters) {
       const validFilters = Object.entries(filters).filter(
