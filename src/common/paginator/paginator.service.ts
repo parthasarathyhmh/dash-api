@@ -50,13 +50,15 @@ export class PaginationService {
     if (moduleName) {
       // Fetch the pipeline dynamically
       const modulePipeline = getModulePipeline(moduleName);
-      const aggregationPipeline = [
-        ...modulePipeline,
-        { $match: query },
-        { $skip: skip },
-        { $limit: limit },
-        { $sort: sortOptions },
-      ];
+      const aggregationPipeline = [...modulePipeline, { $match: query }];
+      if (page !== undefined && limit !== undefined) {
+        aggregationPipeline.push(
+          { $skip: (page - 1) * limit },
+          { $limit: limit },
+        );
+      }
+      // Apply sorting
+      aggregationPipeline.push({ $sort: sortOptions });
 
       const [data, total] = await Promise.all([
         model.aggregate(aggregationPipeline),

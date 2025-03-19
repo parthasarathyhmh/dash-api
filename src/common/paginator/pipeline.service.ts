@@ -72,6 +72,37 @@ export const getModulePipeline = (moduleName: string): any[] => {
         },
       },
     ],
+
+    Roles: [
+      {
+        $lookup: {
+          from: 'projects',
+          localField: 'projects',
+          foreignField: '_id',
+          as: 'projects',
+        },
+      },
+      {
+        $unwind: {
+          path: '$projects', // Unwind the projects array (if multiple projects exist)
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $lookup: {
+          from: 'workspaces',
+          localField: 'projects.workspace',
+          foreignField: '_id',
+          as: 'projects.workspace',
+        },
+      },
+      {
+        $unwind: {
+          path: '$projects.workspace', // Unwind `workspace` array
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+    ],
   };
 
   // Return the pipeline for the module or an empty array

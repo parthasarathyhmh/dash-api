@@ -53,35 +53,17 @@ export class RolesService {
 
   async findAll(page = 1, limit = 15, filter: FilterDto) {
     try {
-      const skip = (page - 1) * limit;
+      const result = await this.paginationService.paginate(
+        this.rolesModel,
+        undefined,
+        undefined,
+        filter,
+        undefined,
+        undefined,
+        'Roles',
+      );
 
-      const query: any = {};
-
-      if (filter.search) {
-        Object.entries(filter.search).forEach(([key, value]) => {
-          query[key] = { $regex: value, $options: 'i' };
-        });
-      }
-
-      // Apply exact field filters if provided
-      if (filter.filters) {
-        Object.assign(query, filter.filters);
-      }
-
-      // Fetch total count before applying pagination
-      const totalCount = await this.rolesModel.countDocuments(query);
-
-      // Fetch roles with filters & sorting
-      const roles = await this.rolesModel
-        .find(query)
-        .sort({
-          [filter.sortField || 'createdAt']:
-            filter.sortOrder === 'DESC' ? -1 : 1,
-        })
-        .skip(skip)
-        .limit(limit)
-        .exec();
-
+      const roles = result.items;
       const moduleNames = Object.fromEntries(
         Object.values(CONFIG.MODULES).map((module) => [module.id, module.name]),
       );
@@ -90,37 +72,47 @@ export class RolesService {
         Object.entries(CONFIG.ACTIONS).map(([key, value]) => [value, key]),
       );
 
-      const output = [];
+      let output = [];
 
-      // Iterate over each role
-      roles.forEach((role) => {
-        const transformedPermissions = {};
+      roles.forEach((role: any) => {
+        const transformedPermissions: any = {};
 
         // Convert permissions from module ID → module name & action IDs → action names
-        for (const [moduleId, actionIds] of Object.entries(role.permissions)) {
+        for (const [moduleId, actionIds] of Object.entries(
+          role.permissions || {},
+        )) {
           const moduleName = moduleNames[moduleId] || 'Unknown Module';
-          const actionNamesMapped = actionIds.map(
-            (actionId) => actionNames[actionId] || 'Unknown Action',
+          const actionNamesMapped = (actionIds as any[]).map(
+            (actionId: any) => actionNames[actionId] || 'Unknown Action',
           );
-
           transformedPermissions[moduleName] = actionNamesMapped;
         }
 
-        // Generate multiple entries, one per module
+        // Ensure `projects` is an object
+        const project: any = role.projects || {};
+        const workspace: any = project.workspace || {};
+        const projectName = project?.name || 'Unknown Project';
+
+        // Iterate over transformed permissions
         for (const [moduleName, actions] of Object.entries(
           transformedPermissions,
         )) {
           output.push({
-            _id: role._id,
+            roleId: role._id,
             roleName: role.roleName,
             module: moduleName,
-            permissions: Array.isArray(actions) ? actions.join(', ') : '', // Convert array to string
+            permissions: Array.isArray(actions) ? actions.join(', ') : '',
+            project: projectName || '',
+            workspaceCode: workspace.code || '',
+            workspaceName: workspace.name || '',
             actualPermission: transformedPermissions,
           });
         }
       });
 
-      // Build paginated response
+      const totalCount = output.length;
+      output = output.slice((page - 1) * limit, page * limit);
+
       return {
         items: output,
         pages: {
@@ -128,10 +120,11 @@ export class RolesService {
           totalPages: Math.ceil(totalCount / limit),
           count: totalCount,
           limit: limit,
-          offset: skip,
+          offset: (page - 1) * limit,
         },
       };
     } catch (error) {
+      console.log(error);
       throw new NotFoundException('Error fetching roles:', error);
     }
   }
