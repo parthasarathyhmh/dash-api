@@ -63,7 +63,19 @@ export class RolesService {
         'Roles',
       );
 
-      const roles = result.items;
+      const rolesWithProjectNames = result.items;
+
+      // fetch project names for all roles
+      const roles = await Promise.all(
+        rolesWithProjectNames.map(async (role: any) => {
+          const projectNames = await this.getProjectNames(role._id);
+          return {
+            ...role,
+            projectNames,
+          };
+        }),
+      );
+
       const moduleNames = Object.fromEntries(
         Object.values(CONFIG.MODULES).map((module) => [module.id, module.name]),
       );
@@ -103,6 +115,7 @@ export class RolesService {
             module: moduleName,
             permissions: Array.isArray(actions) ? actions.join(', ') : '',
             project: projectName || '',
+            projectNames: role.projectNames,
             workspaceCode: workspace.code || '',
             workspaceName: workspace.name || '',
             actualPermission: transformedPermissions,
@@ -224,5 +237,15 @@ export class RolesService {
     }
 
     return loadedPermissions;
+  }
+
+  async getProjectNames(roleId: any) {
+    const role = await this.rolesModel
+      .findById(roleId)
+      .populate('projects')
+      .exec();
+
+    const projectNames = role.projects.map((project: any) => project.name);
+    return projectNames;
   }
 }
