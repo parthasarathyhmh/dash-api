@@ -1,96 +1,114 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
+import { IsNumber, IsString, ValidateNested } from 'class-validator';
 
 export class CustomerAddressDetailsDto {
   @ApiProperty()
-  @Expose()
-  customerNumber: string;
-
-  @ApiProperty()
-  @Expose()
-  email: string;
-
-  @ApiProperty()
-  @Expose()
-  businessName: string;
-
-  @ApiProperty()
+  @IsString()
   @Expose()
   street: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   city: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
-  country: string;
+  postcode: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
-  defaultAddress: boolean;
+  countryId: string;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  company: string;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  telephone: string;
 }
 export class CustomerDto {
   @ApiProperty()
-  @Expose()
-  _id: string;
-
-  @ApiProperty()
+  @IsNumber()
   @Expose()
   customerId: number;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   prefix: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   firstName: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   middleName: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   lastName: string;
 
-  @ApiProperty({ required: true, uniqueItems: true })
+  @ApiProperty()
+  @IsString()
   @Expose()
   email: string;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   mobile: string;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  countryCode: string;
+  countryCode: number;
 
   @ApiProperty()
+  @IsString()
   @Expose()
   dtCode: string;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  consentAge: boolean;
+  consentAge: number;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  consentPrivacy: boolean;
+  consentPrivacy: number;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  consentMobileCommunication: boolean;
+  consentMobileCommunication: number;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  consentEmailCommunication: boolean;
+  consentEmailCommunication: number;
 
   @ApiProperty()
-  @Expose()
+  @ValidateNested()
   @Type(() => CustomerAddressDetailsDto)
+  @Expose()
   customerAddressDefault: CustomerAddressDetailsDto;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  failuresNum: number;
 
   @ApiProperty()
   @Expose()
@@ -101,14 +119,57 @@ export class CustomerDto {
   updatedAt: Date;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
-  isActive: boolean;
+  isActive: number;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
   defaultBilling: number;
 
   @ApiProperty()
+  @IsNumber()
   @Expose()
   defaultShipping: number;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  businessName: string;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  createdIn: string;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  taxVat: string;
+
+  @ApiProperty()
+  @IsString()
+  @Expose()
+  retailerCode: string;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  minimumOrderQty: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  consentPostCommunication: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  dtCommunicationEmails: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  dtCommunicationPost: number;
 }

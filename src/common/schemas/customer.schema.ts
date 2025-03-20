@@ -5,26 +5,23 @@ import { HydratedDocument } from 'mongoose';
 export type CustomerDocument = HydratedDocument<Customer>;
 
 export class CustomerAddressDetails {
-  @Prop({ required: false })
-  customerNumber: string;
-
-  @Prop({ required: true })
-  email: string;
-
-  @Prop({ required: true })
-  businessName: string;
-
-  @Prop({ required: true })
+  @Prop()
   street: string;
 
-  @Prop({ required: false })
+  @Prop()
   city: string;
 
-  @Prop({ required: false })
-  country: string;
+  @Prop()
+  postcode: string;
 
-  @Prop({ required: true })
-  defaultAddress: boolean;
+  @Prop()
+  countryId: string;
+
+  @Prop()
+  company: string;
+
+  @Prop()
+  telephone: string;
 }
 
 export const addressObjectSchema = SchemaFactory.createForClass(
@@ -52,32 +49,31 @@ export class Customer {
   @Prop({ unique: [true, 'Duplicate Email Id'] })
   email: string;
 
-  @Prop({ required: true })
+  @Prop()
   mobile: string;
 
-  @Prop({ required: true })
-  countryCode: string;
+  @Prop()
+  countryCode: number;
 
   @Prop({ required: false })
   dtCode: string;
 
   @Prop({ required: true })
-  consentAge: boolean;
+  consentAge: number;
 
   @Prop({ required: true })
-  consentPrivacy: boolean;
+  consentPrivacy: number;
 
   @Prop({ required: false })
-  consentMobileCommunication: boolean;
+  consentMobileCommunication: number;
 
   @Prop({ required: false })
-  consentEmailCommunication: boolean;
+  consentEmailCommunication: number;
 
   @Prop({ required: true })
   customerAddressDefault: CustomerAddressDetails;
 
   @Prop({ required: false })
-  @Exclude()
   failuresNum: number;
 
   @Prop()
@@ -87,13 +83,37 @@ export class Customer {
   updatedAt: Date;
 
   @Prop()
-  isActive: boolean;
+  isActive: number;
 
   @Prop()
   defaultBilling: number;
 
   @Prop()
   defaultShipping: number;
+
+  @Prop()
+  businessName: string;
+
+  @Prop()
+  createdIn: string;
+
+  @Prop()
+  taxVat: string;
+
+  @Prop()
+  retailerCode: string;
+
+  @Prop()
+  minimumOrderQty: number;
+
+  @Prop()
+  consentPostCommunication: number;
+
+  @Prop()
+  dtCommunicationEmails: number;
+
+  @Prop()
+  dtCommunicationPost: number;
 }
 
 export const CustomerSchema = SchemaFactory.createForClass(Customer);

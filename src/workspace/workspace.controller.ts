@@ -48,7 +48,7 @@ export class WorkspaceController {
     return this.workspaceService.findOne(id);
   }
 
-  @Permissions(`${CONFIG.MODULES.WORKSPACE.id}_${CONFIG.ACTIONS.UPDATE}`)
+  //@Permissions(`${CONFIG.MODULES.WORKSPACE.id}_${CONFIG.ACTIONS.UPDATE}`)
   @Patch(':id')
   @ApiOperation({ summary: 'Workspace Edit' })
   async update(

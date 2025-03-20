@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
@@ -55,7 +59,7 @@ export class WorkspaceService {
   async findOne(id: string) {
     const workspace = await this.workspaceModel.findById(id).exec();
     if (!workspace) {
-      throw new BadRequestException(`Workspace not found`);
+      throw new NotFoundException(`Workspace not found`);
     }
     return workspace;
   }
@@ -83,7 +87,7 @@ export class WorkspaceService {
       .exec();
 
     if (!workspace) {
-      throw new BadRequestException(`Workspace with ${id} not found`);
+      throw new NotFoundException(`Workspace with ${id} not found`);
     }
 
     return { message: `Workspace updated successfully`, workspace };
