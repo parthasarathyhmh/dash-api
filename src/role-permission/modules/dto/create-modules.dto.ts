@@ -21,6 +21,7 @@ export enum Module {
   ROUTING = 'Routing',
   LASTMILETERRITORY = 'Lastmile Territory',
   ORDERS = 'Orders',
+  DISTRIBUTORS = 'Distributors',
 }
 
 export enum Actions {

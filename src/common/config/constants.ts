@@ -157,5 +157,12 @@ export const CONFIG: Config = {
       parentPriority: 5,
       subModulePriority: 12,
     },
+    DISTRIBUTORS: {
+      id: '20',
+      name: 'Distributors',
+      parent: 'Master Data',
+      parentPriority: 5,
+      subModulePriority: 13,
+    },
   },
 };
