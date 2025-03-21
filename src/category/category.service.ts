@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
@@ -56,24 +56,24 @@ export class CategoryService {
     };
   }
 
-  async findOne(id: string) {
-    const product = await this.categoryModel.findById(id);
-    if (!product) {
-      throw new NotFoundException('Product not found');
-    }
-
-    return product;
-  }
+  // async update(id: string, updateDto: UpdateCategoryDto) {
+  //   const category= await this.categoryModel.findByIdAndUpdate({})
+  // }
 
   private flattenCategories(
     categories: Category[],
     flattened: Category[] = [],
+    rootParentId?: string,
   ): Category[] {
     for (const category of categories) {
       const { children, ...rest } = category;
-      flattened.push(rest as Category);
+
+      // Determine the root parent ID
+      const newRootParentId = rootParentId ?? (category as any)._id;
+
+      flattened.push({ ...rest, root_parent_id: newRootParentId } as Category);
       if (children && children.length) {
-        this.flattenCategories(children, flattened);
+        this.flattenCategories(children, flattened, newRootParentId);
       }
     }
     return flattened;

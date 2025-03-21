@@ -1,8 +1,12 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
+import {
+  UpdateCatalogResponse,
+  UpdateCatalogruleDto,
+} from '../dto/catalog-rules.dto';
 import { CatalogService } from '../services/catalog-rule.service';
 
 @ApiTags('Rules')
@@ -11,7 +15,7 @@ export class CatalogController {
   constructor(private readonly catalogService: CatalogService) {}
 
   @Get()
-  @ApiOperation({ summary: 'catalog Rules List' })
+  @ApiOperation({ summary: 'Catalog Rules List' })
   async findAll(
     @Query() query: PageDto,
     @Query(new FilterPipe()) filter: FilterDto,
@@ -21,7 +25,17 @@ export class CatalogController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Promise<Catalogrule> {
+  @ApiOperation({ summary: 'Catalog details' })
+  async findOne(@Param('id') id: string): Promise<Catalogrule> {
     return this.catalogService.findOne(id);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Edit Catalog' })
+  async update(
+    @Param('id') id: string,
+    @Body() updateDto: UpdateCatalogruleDto,
+  ): Promise<UpdateCatalogResponse> {
+    return this.catalogService.update(id, updateDto);
   }
 }

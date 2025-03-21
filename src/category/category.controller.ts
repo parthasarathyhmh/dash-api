@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
@@ -20,8 +20,12 @@ export class CategoryController {
     return this.categoryService.findAll(page, limit, filter);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.categoryService.findOne(id);
-  }
+  // @Patch(':rootParentId')
+  // @ApiOperation({ summary: 'Edit Category' })
+  // async update(
+  //   @Param('rootParentId') rootParentId: string,
+  //   @Body() updateDto: UpdateCategoryDto,
+  // ) {
+  //   return this.categoryService.update(rootParentId, updateDto);
+  // }
 }

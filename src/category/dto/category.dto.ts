@@ -52,5 +52,9 @@ export class CategoryDto {
 
   @ApiProperty()
   @Expose()
+  category_products: string;
+
+  @ApiProperty()
+  @Expose()
   children?: CategoryDto[];
 }

@@ -4,6 +4,10 @@ import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
+import {
+  UpdateCatalogResponse,
+  UpdateCatalogruleDto,
+} from '../dto/catalog-rules.dto';
 
 @Injectable()
 export class CatalogService {
@@ -33,5 +37,21 @@ export class CatalogService {
     }
 
     return rule;
+  }
+
+  async update(
+    id: string,
+    updateDto: UpdateCatalogruleDto,
+  ): Promise<UpdateCatalogResponse> {
+    const rule = await this.catalogruleModel.findByIdAndUpdate(
+      id,
+      { ...updateDto },
+      { new: true },
+    );
+    if (!rule) {
+      throw new NotFoundException('Rule not found');
+    }
+
+    return { message: `Rules updated successfully`, rule };
   }
 }

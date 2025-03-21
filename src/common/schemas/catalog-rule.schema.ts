@@ -3,7 +3,7 @@ import { HydratedDocument } from 'mongoose';
 
 export type CatalogruleDocument = HydratedDocument<Catalogrule>;
 
-@Schema({ collection: 'catalogrule' })
+@Schema({ collection: 'catalogrule', timestamps: true })
 export class Catalogrule {
   @Prop()
   id: number;
@@ -59,11 +59,23 @@ export class Catalogrule {
   @Prop()
   status: number;
 
-  @Prop()
+  @Prop({ default: Date.now() })
   createdAt: Date;
 
-  @Prop()
+  @Prop({ default: Date.now() })
   updatedAt: Date;
+
+  @Prop()
+  groupId: number;
+
+  @Prop()
+  promoName: string;
+
+  @Prop()
+  groupImageDesktop: string;
+
+  @Prop()
+  groupImageMobile: string;
 }
 
 export const CatalogruleSchema = SchemaFactory.createForClass(Catalogrule);
