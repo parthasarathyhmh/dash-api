@@ -56,8 +56,7 @@ export class CustomerService {
     });
 
     if (existingData) {
-      const duplicatedField =
-        existingData.email === existingData.email ? 'email' : 'mobile';
+      const duplicatedField = existingData.email === email ? 'email' : 'mobile';
       throw new BadRequestException(`The ${duplicatedField} is already exist.`);
     }
 
