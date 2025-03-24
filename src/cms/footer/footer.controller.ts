@@ -11,7 +11,11 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CONFIG } from 'src/common/config/constants';
 import { Permissions } from 'src/common/decorators/permissions.decorator';
-import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import {
+  FilterDto,
+  PageProjectDto,
+  Paginated,
+} from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreateFooterDto } from './dto/create-footer.dto';
 import { UpdateFooterResponseDto } from './dto/update-footer.dto';
@@ -34,7 +38,7 @@ export class FooterController {
   @Get()
   @ApiOperation({ summary: 'Footer List' })
   async findAll(
-    @Query() query: PageDto,
+    @Query() query: PageProjectDto,
     @Query(new FilterPipe()) filter: FilterDto,
   ): Promise<Paginated<Footer>> {
     const { page, limit } = query;

@@ -41,7 +41,6 @@ export class PageService {
     limit = 15,
     filter: FilterDto,
   ): Promise<Paginated<Page>> {
-    console.log(filter);
     return this.paginationService.paginate(
       this.pageModel,
       page,

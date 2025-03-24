@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
+  IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -88,4 +89,9 @@ export class CreateFooterDto {
   @IsNotEmpty()
   @IsBoolean()
   isActive?: boolean;
+
+  @ApiProperty({ example: '65fdc9a4c5e4a33b4c2f9876' })
+  @IsMongoId()
+  @IsNotEmpty()
+  projectId: string;
 }

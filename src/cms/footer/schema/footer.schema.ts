@@ -76,7 +76,7 @@ export class Footer {
     type: SchemaTypes.ObjectId,
     ref: Project.name,
   })
-  project?: Project;
+  projectId: Project;
 }
 
 export const FooterSchema = SchemaFactory.createForClass(Footer);

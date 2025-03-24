@@ -34,7 +34,7 @@ export class PageController {
     return this.pageService.create(createPageDto);
   }
 
-  //@Permissions(`${CONFIG.MODULES.PAGES.id}_${CONFIG.ACTIONS.READ}`)
+  @Permissions(`${CONFIG.MODULES.PAGES.id}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Page List' })
   async findAll(
