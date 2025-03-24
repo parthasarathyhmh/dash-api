@@ -7,7 +7,6 @@ import {
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { FilterOption, RangeOption } from 'src/common/dtos/product-dto';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -31,9 +30,7 @@ async function bootstrap() {
     .addTag('austria-dash-api')
     .addBearerAuth()
     .build();
-  const document = SwaggerModule.createDocument(app, options, {
-    extraModels: [RangeOption, FilterOption],
-  });
+  const document = SwaggerModule.createDocument(app, options);
   SwaggerModule.setup('docs', app, document);
 
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
