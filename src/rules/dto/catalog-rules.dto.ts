@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import { IsDate, IsNumber, IsOptional, IsString } from 'class-validator';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
 
@@ -61,11 +62,13 @@ export class UpdateCatalogruleDto {
   @ApiProperty()
   @IsOptional()
   @IsDate()
+  @Transform(({ value }) => (value ? new Date(value) : null))
   fromDate?: Date;
 
   @ApiProperty()
   @IsOptional()
   @IsDate()
+  @Transform(({ value }) => (value ? new Date(value) : null))
   toDate?: Date;
 
   @ApiProperty()

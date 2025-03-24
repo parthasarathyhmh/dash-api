@@ -105,8 +105,9 @@ export class PaginationService {
           if (schemaType.instance === 'Array') {
             // Use $elemMatch for searching inside an array of objects
             searchConditions.push({
-              [parentField]: {
-                $elemMatch: { [childField]: { $regex: value, $options: 'i' } },
+              [`${parentField}.${childField}`]: {
+                $regex: value,
+                $options: 'i',
               },
             });
           } else {
