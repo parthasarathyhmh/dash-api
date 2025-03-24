@@ -2,6 +2,8 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsEnum,
+  IsMongoId,
+  IsNotEmpty,
   IsNumber,
   IsObject,
   IsOptional,
@@ -35,6 +37,12 @@ export class PageDto {
   limit?: number;
 }
 
+export class PageProjectDto extends PageDto {
+  @ApiProperty()
+  @IsMongoId()
+  @IsNotEmpty()
+  projectId: string;
+}
 export class FilterDto {
   @ApiProperty({
     required: false,
@@ -73,6 +81,11 @@ export class FilterDto {
   @IsOptional()
   @IsEnum(SortOrder)
   sortOrder?: SortOrder;
+
+  @ApiProperty()
+  @IsMongoId()
+  @IsOptional()
+  projectId?: string;
 }
 
 export class Page {

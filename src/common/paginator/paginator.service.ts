@@ -13,10 +13,12 @@ export class PaginationService {
     moduleName?: string,
   ): Promise<{ items: T[]; pages: Page }> {
     const skip = (page - 1) * limit;
-    const { search, filters, sortField, sortOrder } = filter;
+    const { search, filters, sortField, sortOrder, projectId } = filter;
 
     // Initialize query for simple mode
-    const query: Record<string, any> = {};
+    const query: Record<string, any> = {
+      ...(projectId && { projectId }), // Add projectId only if it exists
+    };
 
     // Search logic
     if (search) {

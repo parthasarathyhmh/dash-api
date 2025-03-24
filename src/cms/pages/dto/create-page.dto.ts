@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import {
+  IsBoolean,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export class CreatePageDto {
   @ApiProperty()
@@ -46,4 +52,9 @@ export class CreatePageDto {
   @ApiProperty({ type: Object, required: true })
   @IsNotEmpty()
   footerContent: Record<string, any>;
+
+  @ApiProperty({ example: '65fdc9a4c5e4a33b4c2f9876' })
+  @IsMongoId()
+  @IsNotEmpty()
+  projectId: string;
 }

@@ -11,7 +11,11 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CONFIG } from 'src/common/config/constants';
 import { Permissions } from 'src/common/decorators/permissions.decorator';
-import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import {
+  FilterDto,
+  PageProjectDto,
+  Paginated,
+} from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreatePageDto } from './dto/create-page.dto';
 import { UpdatePageDto, UpdatePageResponseDto } from './dto/update-page.dto';
@@ -30,14 +34,14 @@ export class PageController {
     return this.pageService.create(createPageDto);
   }
 
-  @Permissions(`${CONFIG.MODULES.PAGES.id}_${CONFIG.ACTIONS.READ}`)
+  //@Permissions(`${CONFIG.MODULES.PAGES.id}_${CONFIG.ACTIONS.READ}`)
   @Get()
   @ApiOperation({ summary: 'Page List' })
   async findAll(
-    @Query() query: PageDto,
+    @Query() query: PageProjectDto,
     @Query(new FilterPipe()) filter: FilterDto,
   ): Promise<Paginated<Page>> {
-    const { page, limit } = query;
+    const { page, limit, projectId } = query;
     return this.pageService.findAll(page, limit, filter);
   }
 
