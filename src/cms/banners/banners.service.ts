@@ -43,10 +43,7 @@ export class BannerService {
     return banner;
   }
 
-  async update(
-    id: string,
-    updateBannerDto: Partial<CreateBannerDto>,
-  ): Promise<Banner> {
+  async update(id: string, updateBannerDto: UpdateBannerDto): Promise<Banner> {
     const updatedBanner = await this.bannerModel
       .findByIdAndUpdate(id, updateBannerDto, { new: true })
       .exec();
@@ -71,37 +68,46 @@ export class BannerService {
     bannerId?: string,
   ) {
     const { fields, files } = body;
-    let bannerImageUrl: string | null = null;
-    let bannerMobileImageUrl: string | null = null;
+    let bannerData: Partial<CreateBannerDto | UpdateBannerDto> = {
+      ...fields,
+      isActive: fields.isActive === '1' ? 1 : 0,
+    };
 
-    // Upload images if provided
+    // Parse numeric fields only if they exist in the payload
+    if (fields.sellerId) {
+      bannerData.sellerId = parseInt(fields.sellerId, 10);
+    }
+
+    if (fields.bannerCategory) {
+      bannerData.bannerCategory = parseInt(fields.bannerCategory, 10);
+    }
+
+    // Handle image upload only if files are provided
     if (files.bannerImage) {
-      bannerImageUrl = await this.azureStorageService.uploadFile(
+      const bannerImageUrl = await this.azureStorageService.uploadFile(
         files.bannerImage.buffer,
         files.bannerImage.filename,
         files.bannerImage.mimetype,
       );
+      bannerData.bannerImageUrl = bannerImageUrl;
+      bannerData.bannerImage = bannerImageUrl;
     }
+
     if (files.bannerMobileImage) {
-      bannerMobileImageUrl = await this.azureStorageService.uploadFile(
+      const bannerMobileImageUrl = await this.azureStorageService.uploadFile(
         files.bannerMobileImage.buffer,
         files.bannerMobileImage.filename,
         files.bannerMobileImage.mimetype,
       );
+      bannerData.bannerMobileImage = bannerMobileImageUrl;
     }
 
-    // Convert fields into DTO format
-    const bannerData: Partial<CreateBannerDto | UpdateBannerDto> = {
-      ...fields, // Assign form fields directly
-      sellerId: fields.sellerId ? parseInt(fields.sellerId, 10) : null,
-      bannerCategory: fields.bannerCategory
-        ? parseInt(fields.bannerCategory, 10)
-        : null,
-      isActive: fields.isActive === '1' ? 1 : 0,
-      bannerImageUrl: bannerImageUrl || '',
-      bannerImage: bannerImageUrl || '',
-      bannerMobileImage: bannerMobileImageUrl || '',
-    };
+    // Remove any fields that are `undefined` or `null`
+    bannerData = Object.fromEntries(
+      Object.entries(bannerData).filter(
+        ([_, v]) => v !== undefined && v !== null,
+      ),
+    );
 
     // Call the correct service method
     const banner =
