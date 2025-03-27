@@ -14,6 +14,7 @@ import { MultipartInterceptor } from 'src/common/interceptor/multipart.intercept
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { Distributor } from 'src/common/schemas/distributor.schema';
 import { DistributorsService } from './distributors.service';
+import { DistributorResponseDto } from './dto/distributor-update.dto';
 
 @ApiTags('Distributors')
 @Controller('distributors')
@@ -31,16 +32,18 @@ export class DistributorsController {
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'View Distributors' })
   findOne(@Param('id') id: string): Promise<Distributor> {
     return this.distributorsService.findOne(id);
   }
 
   @Patch(':id')
+  @ApiOperation({ summary: 'Edit Distributors' })
   @UseInterceptors(MultipartInterceptor)
   async update(
     @Param('id') id: string,
     @Req() request: FastifyRequest,
-  ): Promise<any> {
+  ): Promise<DistributorResponseDto> {
     const body = request.body as {
       fields: Record<string, any>;
       files: Record<string, any>;

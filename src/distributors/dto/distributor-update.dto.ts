@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { Distributor } from 'src/common/schemas/distributor.schema';
 
 export class DistributorUpdateDto {
   @ApiProperty()
@@ -56,4 +57,12 @@ export class DistributorUpdateDto {
   @IsOptional()
   @IsString()
   paymentSource?: string;
+}
+
+export class DistributorResponseDto {
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty()
+  distributor: Distributor;
 }

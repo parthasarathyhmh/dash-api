@@ -8,7 +8,10 @@ import {
   Distributor,
   DistributorDocument,
 } from 'src/common/schemas/distributor.schema';
-import { DistributorUpdateDto } from './dto/distributor-update.dto';
+import {
+  DistributorResponseDto,
+  DistributorUpdateDto,
+} from './dto/distributor-update.dto';
 
 @Injectable()
 export class DistributorsService {
@@ -44,17 +47,11 @@ export class DistributorsService {
   async update(
     body: { fields: Record<string, any>; files: Record<string, any> },
     id: string,
-  ) {
+  ): Promise<DistributorResponseDto> {
     const { fields, files } = body;
 
     const updatedData: Partial<DistributorUpdateDto> = {
       ...fields,
-      isSeller: fields.isSeller ? Number(fields.isSeller) : undefined,
-      //sellerId: fields.sellerId ? Number(fields.sellerId) : undefined,
-      mobileNumber: fields.mobileNumber
-        ? Number(fields.mobileNumber)
-        : undefined,
-      isOnline: fields.isOnline === '1' ? 1 : 0,
     };
 
     // Handle image upload only if files are provided

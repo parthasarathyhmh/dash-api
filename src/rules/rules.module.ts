@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AzureStorageService } from 'src/common/azure/azur.storage.service';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { CatalogruleSchema } from 'src/common/schemas/catalog-rule.schema';
 import { SalesruleSchema } from 'src/common/schemas/sales-rule.schema';
@@ -16,6 +17,11 @@ import { SalesruleService } from './services/sales-rule.service';
     ]),
   ],
   controllers: [CatalogController, SalesruleController],
-  providers: [CatalogService, SalesruleService, PaginationService],
+  providers: [
+    CatalogService,
+    SalesruleService,
+    PaginationService,
+    AzureStorageService,
+  ],
 })
 export class RulesModule {}

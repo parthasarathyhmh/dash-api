@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { AzureStorageService } from 'src/common/azure/azur.storage.service';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
@@ -15,6 +16,7 @@ export class CatalogService {
     @InjectModel(Catalogrule.name)
     private readonly catalogruleModel: Model<Catalogrule>,
     private readonly paginationService: PaginationService,
+    private readonly azureStorageService: AzureStorageService,
   ) {}
 
   async findAll(
@@ -40,18 +42,50 @@ export class CatalogService {
   }
 
   async update(
+    body: { fields: Record<string, any>; files: Record<string, any> },
     id: string,
-    updateDto: UpdateCatalogruleDto,
   ): Promise<UpdateCatalogResponse> {
-    const rule = await this.catalogruleModel.findByIdAndUpdate(
-      id,
-      { ...updateDto },
-      { new: true },
-    );
-    if (!rule) {
-      throw new NotFoundException('Rule not found');
+    const { fields, files } = body;
+
+    const updatedData: Partial<UpdateCatalogruleDto> = {
+      ...fields,
+    };
+
+    // Image fields
+    const fileKeys = [
+      'promoImage',
+      'promoImageLarge',
+      'groupImageDesktop',
+      'groupImageMobile',
+    ];
+
+    // Process each file
+    for (const key of fileKeys) {
+      if (files[key]) {
+        updatedData[key] = await this.azureStorageService.uploadFile(
+          files[key].buffer,
+          files[key].filename,
+          files[key].mimetype,
+          'catalog-rules',
+        );
+      }
     }
 
-    return { message: `Rules updated successfully`, rule };
+    // Remove undefined values
+    Object.keys(updatedData).forEach(
+      (key) =>
+        updatedData[key as keyof UpdateCatalogruleDto] === undefined &&
+        delete updatedData[key as keyof UpdateCatalogruleDto],
+    );
+
+    const rule = await this.catalogruleModel.findByIdAndUpdate(
+      id,
+      updatedData,
+      { new: true },
+    );
+
+    if (!rule) throw new NotFoundException(`rule not found.`);
+
+    return { message: `rule updated successfully.`, rule };
   }
 }

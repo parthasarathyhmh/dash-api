@@ -1,12 +1,18 @@
-import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Query,
+  Req,
+  UseInterceptors,
+} from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FastifyRequest } from 'fastify';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { MultipartInterceptor } from 'src/common/interceptor/multipart.interceptor';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { Catalogrule } from 'src/common/schemas/catalog-rule.schema';
-import {
-  UpdateCatalogResponse,
-  UpdateCatalogruleDto,
-} from '../dto/catalog-rules.dto';
 import { CatalogService } from '../services/catalog-rule.service';
 
 @ApiTags('Rules')
@@ -31,11 +37,13 @@ export class CatalogController {
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Edit Catalog' })
-  async update(
-    @Param('id') id: string,
-    @Body() updateDto: UpdateCatalogruleDto,
-  ): Promise<UpdateCatalogResponse> {
-    return this.catalogService.update(id, updateDto);
+  @ApiOperation({ summary: 'Edit Catalog rules' })
+  @UseInterceptors(MultipartInterceptor)
+  async update(@Param('id') id: string, @Req() request: FastifyRequest) {
+    const body = request.body as {
+      fields: Record<string, any>;
+      files: Record<string, any>;
+    };
+    return this.catalogService.update(body, id);
   }
 }
