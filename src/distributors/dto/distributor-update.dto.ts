@@ -51,4 +51,9 @@ export class DistributorUpdateDto {
   @IsOptional()
   @IsNumber()
   isOnline?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  paymentSource?: string;
 }
