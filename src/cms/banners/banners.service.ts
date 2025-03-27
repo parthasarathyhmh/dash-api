@@ -88,6 +88,7 @@ export class BannerService {
         files.bannerImage.buffer,
         files.bannerImage.filename,
         files.bannerImage.mimetype,
+        'banners',
       );
       bannerData.bannerImageUrl = bannerImageUrl;
       bannerData.bannerImage = bannerImageUrl;
@@ -98,6 +99,7 @@ export class BannerService {
         files.bannerMobileImage.buffer,
         files.bannerMobileImage.filename,
         files.bannerMobileImage.mimetype,
+        'banners',
       );
       bannerData.bannerMobileImage = bannerMobileImageUrl;
     }

@@ -3,8 +3,11 @@ import { HydratedDocument } from 'mongoose';
 
 export type DistributorDocument = HydratedDocument<Distributor>;
 
-@Schema({ collection: 'distributor', versionKey: false })
+@Schema({ collection: 'distributor', versionKey: false, timestamps: true })
 export class Distributor {
+  @Prop()
+  entityId: number;
+
   @Prop()
   isSeller: number;
 
@@ -35,10 +38,10 @@ export class Distributor {
   @Prop()
   secondaryEmail: string;
 
-  @Prop()
+  @Prop({ default: Date.now() })
   createdAt: Date;
 
-  @Prop()
+  @Prop({ default: Date.now() })
   updatedAt: Date;
 }
 
