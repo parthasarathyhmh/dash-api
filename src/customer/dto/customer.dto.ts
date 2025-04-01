@@ -172,4 +172,14 @@ export class CustomerDto {
   @IsNumber()
   @Expose()
   dtCommunicationPost: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  communicationEmails: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Expose()
+  communicationPostal: number;
 }

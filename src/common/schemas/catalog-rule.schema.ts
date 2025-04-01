@@ -42,10 +42,10 @@ export class Catalogrule {
   promotionGroup: string;
 
   @Prop()
-  fromDate: Date;
+  fromDate: string;
 
   @Prop()
-  toDate: Date;
+  toDate: string;
 
   @Prop()
   ruleAction: string;
