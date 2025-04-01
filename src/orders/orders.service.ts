@@ -4,6 +4,7 @@ import { Model } from 'mongoose';
 import { FilterDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { PaginationService } from 'src/common/paginator/paginator.service';
 import { Order } from 'src/common/schemas/orders.shema';
+import { UpdateOrderDto, UpdateOrderResponse } from './dto/order.dto';
 
 @Injectable()
 export class OrdersService {
@@ -32,5 +33,20 @@ export class OrdersService {
     }
 
     return order;
+  }
+
+  async update(
+    id: string,
+    updateDto: UpdateOrderDto,
+  ): Promise<UpdateOrderResponse> {
+    const order = await this.orderModel
+      .findByIdAndUpdate(id, { ...updateDto }, { new: true })
+      .exec();
+
+    if (!order) {
+      throw new NotFoundException(`Order not found`);
+    }
+
+    return { message: `Order updated successfully`, order };
   }
 }

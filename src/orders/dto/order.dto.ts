@@ -1,92 +1,126 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Expose } from 'class-transformer';
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from 'class-validator';
+import {
+  AppliedCoupon,
+  AppliedPromotion,
+  CartPrices,
+  PaymentMethod,
+} from 'src/common/dtos/cart.dto';
+import { Item } from 'src/common/dtos/product-dto';
+import { CustomerAddressDetails } from 'src/common/schemas/customer.schema';
+import {
+  Order,
+  OrderStatus,
+  OrderSyncStatus,
+} from 'src/common/schemas/orders.shema';
 
-export class OrderDto {
+export class UpdateOrderDto {
   @ApiProperty()
-  @Expose()
-  _id: string;
-
-  @ApiProperty()
-  @Expose()
-  entityId: number;
-
-  @ApiProperty()
-  @Expose()
-  quoteId: number;
-
-  @ApiProperty()
-  @Expose()
-  customerId: string;
-
-  @ApiProperty()
-  @Expose()
-  extOrderId: string;
-
-  @ApiProperty()
-  @Expose()
-  erpOrderNumber: string;
-
-  @ApiProperty()
-  @Expose()
-  erpOrderStatus: string;
+  @IsOptional()
+  @IsEnum(OrderSyncStatus)
+  magentoSyncStatus?: OrderSyncStatus;
 
   @ApiProperty()
-  @Expose()
-  state: string;
+  @IsOptional()
+  @IsEnum(OrderStatus)
+  status?: OrderStatus;
 
   @ApiProperty()
-  @Expose()
-  status: string;
+  @IsOptional()
+  @IsString()
+  retailerCode?: string;
 
   @ApiProperty()
-  @Expose()
-  couponCode: string;
+  @IsOptional()
+  @IsString()
+  dtCode?: string;
 
   @ApiProperty()
-  @Expose()
-  customerCode: string;
+  @IsOptional()
+  @IsString()
+  expectedDeliveryDate?: string;
 
   @ApiProperty()
-  @Expose()
-  customerEmail: string;
+  @IsOptional()
+  @IsString()
+  orderDate?: string;
 
   @ApiProperty()
-  @Expose()
-  customerFirstname: string;
+  @IsOptional()
+  @IsNumber()
+  totalItems?: number;
+
+  @ApiProperty({ type: [PaymentMethod] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PaymentMethod) // Helps class-validator recognize the type
+  paymentMethods?: PaymentMethod[];
 
   @ApiProperty()
-  @Expose()
-  customerMiddlename: string;
+  @IsOptional()
+  @IsArray()
+  items?: Item[];
 
   @ApiProperty()
-  @Expose()
-  customerLastname: string;
+  @IsOptional()
+  orderSummary?: CartPrices;
 
   @ApiProperty()
-  @Expose()
-  customerGroupId: string;
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => AppliedPromotion)
+  appliedPromotions?: AppliedPromotion[];
 
   @ApiProperty()
-  @Expose()
-  deliveryCost: number;
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => AppliedCoupon)
+  appliedCoupons?: AppliedCoupon[];
 
   @ApiProperty()
-  @Expose()
-  deliveryDate: Date;
+  @IsOptional()
+  billingAddress?: CustomerAddressDetails;
 
   @ApiProperty()
-  @Expose()
-  distributorCode: string;
+  @IsOptional()
+  shippingAddress?: CustomerAddressDetails;
 
   @ApiProperty()
-  @Expose()
-  subtotal: number;
+  @IsOptional()
+  @IsString()
+  sourceOrders?: string;
 
   @ApiProperty()
-  @Expose()
-  totalItemCount: number;
+  @IsOptional()
+  @IsNumber()
+  isTelesalesOrder?: number;
 
   @ApiProperty()
-  @Expose()
-  grandTotal: number;
+  @IsOptional()
+  @IsString()
+  salesRepEmail?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  orderNote?: string;
+}
+
+export class UpdateOrderResponse {
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty()
+  order: Order;
 }

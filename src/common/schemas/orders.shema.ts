@@ -51,6 +51,9 @@ export class Order {
   expectedDeliveryDate: string;
 
   @Prop({ required: true })
+  orderDate: string;
+
+  @Prop({ required: true })
   totalItems: number;
 
   @Prop({ required: true, type: [PaymentMethod] })

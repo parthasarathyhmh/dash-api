@@ -1,8 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { IsString } from 'class-validator';
 import { Price } from './product-dto';
 
 export class PaymentMethod {
+  @ApiProperty()
+  @IsString()
   code: string;
+
+  @ApiProperty()
+  @IsString()
   title: string;
 }
 
