@@ -1,58 +1,145 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
-import { Category } from './category.schema';
+import { IV, PriceAtAddress, StockInterface, Types } from '../dtos/product-dto';
 
 export type ProductDocument = HydratedDocument<Product>;
 
-@Schema({ collection: 'product' })
+@Schema({ collection: 'product', versionKey: false, timestamps: true })
 export class Product {
-  @Prop({ required: false })
+  @Prop()
   sku: string;
 
-  @Prop({ required: false })
+  @Prop()
   austriaDtSku: string;
 
-  @Prop({ required: false })
+  @Prop()
   name: string;
 
-  @Prop({ required: false })
-  status: number;
+  @Prop()
+  category: IV[];
 
-  @Prop({ required: false })
-  brandName: string;
+  @Prop()
+  isFeatured: boolean;
 
-  @Prop({ required: false })
-  brandImage: string;
+  @Prop()
+  bestSeller: boolean;
 
-  @Prop({ type: [{ id: Number, name: String }] })
-  category: Category[];
+  @Prop()
+  new: boolean;
 
-  @Prop({ required: false })
-  distributorCode: number;
+  @Prop()
+  image: string;
 
-  @Prop({ required: false })
+  @Prop()
   thumbnail: string;
 
-  @Prop({ required: false })
-  uom: string;
+  @Prop()
+  smallImage: string;
 
-  @Prop({ required: false })
+  @Prop()
   price: number;
 
-  @Prop({ required: false })
+  @Prop()
   specialPrice: number;
 
-  @Prop({ required: false })
+  @Prop()
+  status: number;
+
+  @Prop()
+  brandImage: string;
+
+  @Prop()
+  shortDescription: string;
+
+  @Prop()
+  quantity: number;
+
+  @Prop()
+  brands: string;
+
+  @Prop()
+  minSaleQty: number;
+
+  @Prop()
+  maxSaleQty: number;
+
+  @Prop()
+  tags: StockInterface[];
+
+  @Prop()
+  type: Types[];
+
+  @Prop()
+  distributorCode: string;
+
+  @Prop()
+  quantityAndStockStatus: number;
+
+  @Prop()
+  priceAtDefaultAddress: number;
+
+  @Prop()
+  priceAtAddress: PriceAtAddress;
+
+  @Prop()
+  urlPath: string;
+
+  @Prop()
+  urlKey: string;
+
+  @Prop()
+  brandName: string;
+
+  @Prop()
+  createdAt: Date;
+
+  @Prop()
+  updatedAt: Date;
+
+  @Prop()
+  entityId: number;
+
+  @Prop()
+  attributeSetId: number;
+
+  @Prop()
+  typeId: string;
+
+  @Prop()
+  rowId: number;
+
+  @Prop({ default: Date.now() })
+  createdIn: number;
+
+  @Prop({ default: Date.now() })
+  updatedIn: number;
+
+  @Prop()
+  optionsContainer: string;
+
+  @Prop()
   isReturnable: number;
 
-  @Prop({ required: false })
-  stock: number;
-}
+  @Prop()
+  pricePerUnit: number;
 
-export enum StockStatus {
-  IN_STOCK = 'IN_STOCK',
-  OUT_OF_STOCK = 'OUT_OF_STOCK ',
+  @Prop()
+  specialFromDate: string;
+
+  @Prop()
+  specialToDate: string;
+
+  @Prop()
+  organizationCode: number;
+
+  @Prop()
+  eanId: number;
+
+  @Prop()
+  uom: string;
+
+  @Prop()
+  specialPricePerUnit: number;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);
-ProductSchema.index({ sku: 1 });

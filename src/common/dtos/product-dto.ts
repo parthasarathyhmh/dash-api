@@ -1,3 +1,4 @@
+import { Prop } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import { AppliedRule, CatalogDiscount } from './cart.dto';
 
@@ -10,7 +11,7 @@ export enum CrossSellType {
 }
 
 export class Price {
-  currency?: string;
+  currency: string;
   value: number;
 }
 
@@ -28,7 +29,7 @@ export class ItemPrices {
 }
 
 export class UnitPrice {
-  currency?: string;
+  currency: string;
   value: number;
   unit: string;
 }
@@ -93,6 +94,43 @@ export class Item {
 
   @ApiProperty()
   slug?: string;
+}
+
+export class IV {
+  @Prop()
+  id: string;
+
+  @Prop()
+  name: string;
+
+  @Prop()
+  urlKey: string;
+}
+
+export class StockInterface {
+  @Prop()
+  id: number;
+
+  @Prop()
+  name: string;
+
+  @Prop()
+  url: string;
+}
+
+export class Types {
+  @Prop()
+  code: string;
+
+  @Prop()
+  name: string;
+
+  @Prop()
+  url: string;
+}
+
+export class PriceAtAddress {
+  [key: string]: number;
 }
 
 export type CrossSellList = Partial<Record<CrossSellType, Item[]>>;

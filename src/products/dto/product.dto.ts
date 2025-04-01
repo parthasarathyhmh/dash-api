@@ -1,73 +1,171 @@
-// product.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import { Expose, Type } from 'class-transformer';
-import { ValidateNested } from 'class-validator';
-import { CategoryDto } from 'src/category/dto/category.dto';
+import { IsOptional } from 'class-validator';
+import {
+  IV,
+  PriceAtAddress,
+  StockInterface,
+  Types,
+} from 'src/common/dtos/product-dto';
+import { Product } from 'src/common/schemas/product.schema';
 
-export class ProductDto {
+export class UpdateProductDto {
   @ApiProperty()
-  @Expose()
-  _id: string;
-
-  @ApiProperty()
-  @Expose()
-  sku: string;
-
-  @ApiProperty()
-  @Expose()
-  austriaDtSku: string;
+  @IsOptional()
+  name?: string;
 
   @ApiProperty()
-  @Expose()
-  name: string;
+  @IsOptional()
+  category?: IV[];
 
   @ApiProperty()
-  @Expose()
-  status: number;
+  @IsOptional()
+  isFeatured?: boolean;
 
   @ApiProperty()
-  @Expose()
-  brandName: string;
+  @IsOptional()
+  bestSeller?: boolean;
 
   @ApiProperty()
-  @Expose()
-  brandImage: string;
+  @IsOptional()
+  new?: boolean;
 
   @ApiProperty()
-  @Expose()
-  @ValidateNested({ each: true })
-  @Type(() => CategoryDto)
-  category: CategoryDto[];
+  @IsOptional()
+  image?: string;
 
   @ApiProperty()
-  @Expose()
-  distributorCode: number;
+  @IsOptional()
+  thumbnail?: string;
 
   @ApiProperty()
-  @Expose()
-  thumbnail: string;
+  @IsOptional()
+  smallImage?: string;
 
   @ApiProperty()
-  @Expose()
-  uom: string;
+  @IsOptional()
+  price?: number;
 
   @ApiProperty()
-  @Expose()
-  price: number;
+  @IsOptional()
+  specialPrice?: number;
 
   @ApiProperty()
-  @Expose()
-  specialPrice: number;
+  @IsOptional()
+  status?: number;
 
   @ApiProperty()
-  @Expose()
-  isReturnable: number;
+  @IsOptional()
+  brandImage?: string;
 
   @ApiProperty()
-  @Expose()
-  quantityAndStockStatus: number;
+  @IsOptional()
+  shortDescription?: string;
 
   @ApiProperty()
-  @Expose()
-  stock: number;
+  @IsOptional()
+  quantity?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  brands?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  minSaleQty?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  maxSaleQty?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  tags?: StockInterface[];
+
+  @ApiProperty()
+  @IsOptional()
+  type?: Types[];
+
+  @ApiProperty()
+  @IsOptional()
+  distributorCode?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  quantityAndStockStatus?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  priceAtDefaultAddress?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  priceAtAddress?: PriceAtAddress;
+
+  @ApiProperty()
+  @IsOptional()
+  urlPath?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  urlKey?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  brandName?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  attributeSetId?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  typeId?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  rowId?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  optionsContainer?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  isReturnable?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  pricePerUnit?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  specialFromDate?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  specialToDate?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  organizationCode?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  eanId?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  uom?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  specialPricePerUnit?: number;
+}
+
+export class UpdateProductResponse {
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty()
+  product: Product;
 }
