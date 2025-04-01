@@ -48,7 +48,7 @@ export class ProductsService {
     };
 
     // Image fields
-    const fileKeys = ['image', 'smallImage', 'thumbnail'];
+    const fileKeys = ['image', 'smallImage', 'thumbnail', 'brandImage'];
 
     // Process each file
     for (const key of fileKeys) {
