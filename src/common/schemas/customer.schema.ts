@@ -28,7 +28,7 @@ export const addressObjectSchema = SchemaFactory.createForClass(
   CustomerAddressDetails,
 );
 
-@Schema({ collection: 'customer', versionKey: false })
+@Schema({ collection: 'customer', versionKey: false, timestamps: true })
 export class Customer {
   @Prop({ required: false })
   @Exclude()
