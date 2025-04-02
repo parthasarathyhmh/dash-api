@@ -91,10 +91,13 @@ export class Product {
   brandName: string;
 
   @Prop()
-  createdAt: Date;
+  createdAt: string;
 
-  @Prop()
-  updatedAt: Date;
+  @Prop({
+    set: (value: Date) =>
+      new Date(value).toISOString().replace('T', ' ').substring(0, 19),
+  })
+  updatedAt: string;
 
   @Prop()
   entityId: number;

@@ -59,11 +59,14 @@ export class Catalogrule {
   @Prop()
   status: number;
 
-  @Prop({ default: Date.now() })
-  createdAt: Date;
+  @Prop()
+  createdAt: string;
 
-  @Prop({ default: Date.now() })
-  updatedAt: Date;
+  @Prop({
+    set: (value: Date) =>
+      new Date(value).toISOString().replace('T', ' ').substring(0, 19),
+  })
+  updatedAt: string;
 
   @Prop()
   groupId: number;
