@@ -1,6 +1,16 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Query,
+  Req,
+  UseInterceptors,
+} from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FastifyRequest } from 'fastify';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
+import { MultipartInterceptor } from 'src/common/interceptor/multipart.interceptor';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { Salesrule } from 'src/common/schemas/sales-rule.schema';
 import { SalesruleService } from '../services/sales-rule.service';
@@ -23,5 +33,16 @@ export class SalesruleController {
   @Get(':id')
   findOne(@Param('id') id: string): Promise<Salesrule> {
     return this.salesruleService.findOne(id);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Edit Catalog rules' })
+  @UseInterceptors(MultipartInterceptor)
+  async update(@Param('id') id: string, @Req() request: FastifyRequest) {
+    const body = request.body as {
+      fields: Record<string, any>;
+      files: Record<string, any>;
+    };
+    return this.salesruleService.update(body, id);
   }
 }

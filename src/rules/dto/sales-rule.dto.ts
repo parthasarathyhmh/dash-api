@@ -1,84 +1,218 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Expose } from 'class-transformer';
+import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { Salesrule } from 'src/common/schemas/sales-rule.schema';
 
-export class SalesruleDto {
+export class UpdateSalesRuleDto {
   @ApiProperty()
-  @Expose()
-  rule_id: number;
-
-  @ApiProperty()
-  @Expose()
-  row_id: number;
+  @IsOptional()
+  @IsString()
+  name?: string;
 
   @ApiProperty()
-  @Expose()
-  name: string;
+  @IsOptional()
+  @IsString()
+  description?: string;
 
   @ApiProperty()
-  @Expose()
-  description: string;
+  @IsOptional()
+  @IsString()
+  from_date?: string;
 
   @ApiProperty()
-  @Expose()
-  from_date: Date;
+  @IsOptional()
+  @IsString()
+  to_date?: string;
 
   @ApiProperty()
-  @Expose()
-  to_date: Date;
+  @IsOptional()
+  @IsNumber()
+  uses_per_customer?: number;
 
   @ApiProperty()
-  @Expose()
-  uses_per_customer: number;
+  @IsOptional()
+  @IsNumber()
+  is_active?: number;
 
   @ApiProperty()
-  @Expose()
-  is_active: number;
+  @IsOptional()
+  @IsString()
+  conditions_serialized?: string;
 
   @ApiProperty()
-  @Expose()
-  conditions_serialized: string;
+  @IsOptional()
+  @IsString()
+  actions_serialized?: string;
 
   @ApiProperty()
-  @Expose()
-  actions_serialized: string;
+  @IsOptional()
+  @IsString()
+  stop_rules_processing?: string;
 
   @ApiProperty()
-  @Expose()
-  simple_action: string;
+  @IsOptional()
+  @IsNumber()
+  is_advanced?: number;
 
   @ApiProperty()
-  @Expose()
-  discount_amount: number;
+  @IsOptional()
+  @IsString()
+  product_ids?: string;
 
   @ApiProperty()
-  @Expose()
-  discount_qty: string;
+  @IsOptional()
+  @IsNumber()
+  sort_order?: number;
 
   @ApiProperty()
-  @Expose()
-  coupon_type: number;
+  @IsOptional()
+  @IsString()
+  simple_action?: string;
 
   @ApiProperty()
-  @Expose()
-  created_in: number;
+  @IsOptional()
+  @IsNumber()
+  discount_amount?: number;
 
   @ApiProperty()
-  @Expose()
-  updated_in: number;
+  @IsOptional()
+  @IsNumber()
+  discount_qty?: number;
 
   @ApiProperty()
-  @Expose()
-  promo_image: string;
+  @IsOptional()
+  @IsNumber()
+  discount_step?: number;
 
   @ApiProperty()
-  @Expose()
-  promo_image_large: string;
+  @IsOptional()
+  @IsNumber()
+  apply_to_shipping?: number;
 
   @ApiProperty()
-  @Expose()
-  customer_group_id: string;
+  @IsOptional()
+  @IsNumber()
+  is_rss?: number;
 
   @ApiProperty()
-  @Expose()
-  customer_group_code: string;
+  @IsOptional()
+  @IsNumber()
+  coupon_type?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  use_auto_generation?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  uses_per_coupon?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  simple_free_shipping?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  use_for_banner?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  distributor_specific?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  is_fixed_selling_price?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  is_mov_category?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  category_product_selling_price?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  long_description?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  promo_image?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  promo_image_large?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  customer_group_id?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  customer_group_code?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  retailer_code?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  category_ids?: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  psr_skus?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  order_position?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  business_type?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  apply_discount_to?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  apr_sku?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  mandatory_free_skus?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  each_free_product_qtys?: string;
+}
+
+export class UpdateSalesRuleResponse {
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty()
+  rule: Salesrule;
 }
