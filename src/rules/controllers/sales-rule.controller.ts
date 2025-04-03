@@ -36,7 +36,7 @@ export class SalesruleController {
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Edit Catalog rules' })
+  @ApiOperation({ summary: 'Edit Sales rules' })
   @UseInterceptors(MultipartInterceptor)
   async update(@Param('id') id: string, @Req() request: FastifyRequest) {
     const body = request.body as {

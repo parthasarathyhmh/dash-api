@@ -57,6 +57,15 @@ export const getModulePipeline = (moduleName: string): any[] => {
           preserveNullAndEmptyArrays: true,
         },
       },
+      {
+        $project: {
+          _id: 1,
+          taxGroup: 1,
+          taxAmount: 1,
+          'sku.sku': 1,
+          'sku.name': 1,
+        },
+      },
     ],
     Price: [
       {

@@ -1,16 +1,16 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { PaginationService } from 'src/common/paginator/paginator.service';
-import { TaxSchema } from 'src/common/schemas/tax.schema';
-import { TaxgroupsSchema } from 'src/common/schemas/taxgroups.schema';
+import { Product, ProductSchema } from 'src/common/schemas/product.schema';
+import { Tax, TaxSchema } from 'src/common/schemas/tax.schema';
 import { TaxesController } from './taxes.controller';
 import { TaxesService } from './taxes.service';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: 'Tax', schema: TaxSchema },
-      { name: 'Taxgroups', schema: TaxgroupsSchema },
+      { name: Tax.name, schema: TaxSchema },
+      { name: Product.name, schema: ProductSchema },
     ]),
   ],
   controllers: [TaxesController],
