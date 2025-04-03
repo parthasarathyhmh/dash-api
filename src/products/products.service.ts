@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { AzureStorageService } from 'src/common/azure/azur.storage.service';
@@ -42,6 +46,19 @@ export class ProductsService {
     id: string,
   ): Promise<UpdateProductResponse> {
     const { fields, files } = body;
+
+    // Convert JSON string fields to objects/arrays
+    const jsonFields = ['category', 'tags', 'type', 'priceAtAddress'];
+    for (const key of jsonFields) {
+      if (fields[key]) {
+        try {
+          fields[key] = JSON.parse(fields[key]); // Convert to JSON
+        } catch (error) {
+          console.error(`Failed to parse field ${key}:`, error);
+          throw new BadRequestException(`${key} must be a valid JSON`);
+        }
+      }
+    }
 
     const updatedData: Partial<UpdateProductDto> = {
       ...fields,
