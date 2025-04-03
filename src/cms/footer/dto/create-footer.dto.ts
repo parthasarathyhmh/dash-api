@@ -59,6 +59,11 @@ class FooterColumnDto {
   text?: { content: string };
 }
 
+class FooterCodeSnippetDto {
+  @IsString()
+  customScript: string;
+}
+
 export class CreateFooterDto {
   @ApiProperty()
   @IsNotEmpty()
@@ -83,7 +88,9 @@ export class CreateFooterDto {
 
   @ApiProperty()
   @IsOptional()
-  footerCodeSnippet?: { customScript: string };
+  @ValidateNested()
+  @Type(() => FooterCodeSnippetDto)
+  footerCodeSnippet?: FooterCodeSnippetDto;
 
   @ApiProperty()
   @IsNotEmpty()

@@ -18,7 +18,10 @@ import {
 } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
 import { CreateFooterDto } from './dto/create-footer.dto';
-import { UpdateFooterResponseDto } from './dto/update-footer.dto';
+import {
+  UpdateFooterDto,
+  UpdateFooterResponseDto,
+} from './dto/update-footer.dto';
 import { FooterService } from './footer.service';
 import { Footer } from './schema/footer.schema';
 
@@ -57,7 +60,7 @@ export class FooterController {
   @ApiOperation({ summary: 'Update a Footer by ID' })
   async update(
     @Param('id') id: string,
-    @Body() updateFooterDto: CreateFooterDto,
+    @Body() updateFooterDto: UpdateFooterDto,
   ): Promise<UpdateFooterResponseDto> {
     return this.footerService.update(id, updateFooterDto);
   }
