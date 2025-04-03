@@ -61,7 +61,8 @@ class FooterColumnDto {
 
 class FooterCodeSnippetDto {
   @IsString()
-  customScript: string;
+  @IsOptional()
+  customScript?: string;
 }
 
 export class CreateFooterDto {
@@ -95,7 +96,7 @@ export class CreateFooterDto {
   @ApiProperty()
   @IsNotEmpty()
   @IsBoolean()
-  isActive?: boolean;
+  isActive: boolean;
 
   @ApiProperty({ example: '65fdc9a4c5e4a33b4c2f9876' })
   @IsMongoId()
