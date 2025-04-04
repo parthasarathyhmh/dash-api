@@ -17,19 +17,11 @@ export class TaxesService {
   ) {}
 
   async findAll(
-    page = 1,
-    limit = 15,
+    page: number,
+    limit: number,
     filter: FilterDto,
   ): Promise<Paginated<Tax>> {
-    return this.paginationService.paginate(
-      this.taxModel,
-      page,
-      limit,
-      filter,
-      undefined,
-      undefined,
-      'Tax',
-    );
+    return this.paginationService.paginate(this.taxModel, page, limit, filter);
   }
 
   //update api
@@ -37,15 +29,6 @@ export class TaxesService {
     id: string,
     updateDto: UpdateTaxDto,
   ): Promise<UpdateTaxResponseDto> {
-    const product = await this.productModel
-      .findOne({ sku: updateDto.sku })
-      .exec();
-
-    if (!product)
-      throw new NotFoundException(
-        `Product with sku '${updateDto.sku}' not found`,
-      );
-
     const tax = await this.taxModel
       .findByIdAndUpdate(id, { ...updateDto }, { new: true })
       .exec();

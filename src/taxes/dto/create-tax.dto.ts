@@ -3,17 +3,42 @@ import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class CreateTaxDto {
   @ApiProperty()
-  @IsString()
   @IsNotEmpty()
-  sku: string;
-
-  @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
-  taxGroup: string;
-
-  @ApiProperty()
   @IsNumber()
+  taxClassId: number;
+
+  @ApiProperty()
   @IsNotEmpty()
-  taxAmount: number;
+  @IsString()
+  taxClassName: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsNumber()
+  taxRate: number;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  taxRateCode: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  taxCountryId: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsNumber()
+  taxCalculationId: number;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsNumber()
+  customerTaxClassId: number;
+
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsNumber()
+  productTaxClassId: number;
 }

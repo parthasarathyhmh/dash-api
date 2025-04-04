@@ -3,16 +3,31 @@ import { HydratedDocument } from 'mongoose';
 
 export type TaxDocument = HydratedDocument<Tax>;
 
-@Schema()
+@Schema({ collection: 'taxrate' })
 export class Tax {
   @Prop()
-  sku: string;
+  taxClassId: number;
 
   @Prop()
-  taxGroup: string;
+  taxClassName: string;
 
   @Prop()
-  taxAmount: number;
+  taxRate: number;
+
+  @Prop()
+  taxRateCode: string;
+
+  @Prop()
+  taxCountryId: string;
+
+  @Prop()
+  taxCalculationId: number;
+
+  @Prop()
+  customerTaxClassId: number;
+
+  @Prop()
+  productTaxClassId: number;
 }
 
 export const TaxSchema = SchemaFactory.createForClass(Tax);
