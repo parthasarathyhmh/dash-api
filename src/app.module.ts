@@ -16,14 +16,15 @@ import { MessagequeueModule } from './messagequeue/messagequeue.module';
 import { OrdersModule } from './orders/orders.module';
 import { PricesModule } from './prices/prices.module';
 import { ProductsModule } from './products/products.module';
+import { ProjectModule } from './project/project.module';
 import { ModulesModule } from './role-permission/modules/modules.module';
 import { RolesModule } from './role-permission/roles/roles.module';
 import { RoutingModule } from './routing/routing.module';
 import { RulesModule } from './rules/rules.module';
+import { SystemconfigModule } from './systemconfig/systemconfig.module';
 import { TaxesModule } from './taxes/taxes.module';
 import { TerritoryModule } from './territory/territory.module';
 import { WorkspaceModule } from './workspace/workspace.module';
-import { ProjectModule } from './project/project.module';
 
 @Module({
   imports: [
@@ -82,6 +83,8 @@ import { ProjectModule } from './project/project.module';
     WorkspaceModule,
 
     ProjectModule,
+
+    SystemconfigModule,
   ],
   //exports: [MongooseModule],
 })
