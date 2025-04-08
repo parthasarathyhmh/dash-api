@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Query,
+  ValidationPipe,
+} from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { FilterDto, PageDto, Paginated } from 'src/common/dtos/pagination-dto';
 import { FilterPipe } from 'src/common/paginator/paginator.transform.pipe';
@@ -25,7 +33,7 @@ export class TaxesController {
   @ApiOperation({ summary: 'Edit Tax' })
   async update(
     @Param('id') id: string,
-    @Body() updateDto: UpdateTaxDto,
+    @Body(new ValidationPipe({ whitelist: true })) updateDto: UpdateTaxDto,
   ): Promise<UpdateTaxResponseDto> {
     return this.taxesService.update(id, updateDto);
   }
