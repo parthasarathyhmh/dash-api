@@ -30,4 +30,4 @@ COPY --from=dev /usr/src/app/dist/ ./dist
 
 USER ertm
 
-CMD ["node", "dist/main"] 
+CMD ["node", "dist/src/main"] 
