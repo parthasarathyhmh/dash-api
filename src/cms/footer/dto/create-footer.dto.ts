@@ -78,6 +78,11 @@ export class CreateFooterDto {
 
   @ApiProperty()
   @IsNotEmpty()
+  @IsString()
+  dtCode: string;
+
+  @ApiProperty()
+  @IsNotEmpty()
   @IsNumber()
   footerColumn: number;
 

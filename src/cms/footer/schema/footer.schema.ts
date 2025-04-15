@@ -56,6 +56,10 @@ export class Footer {
   name: string;
 
   @ApiProperty()
+  @Prop()
+  dtCode: string;
+
+  @ApiProperty()
   @Prop({ required: true })
   footerColumn: number;
 
